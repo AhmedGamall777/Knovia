@@ -1,0 +1,24 @@
+{
+  "name": "Knovia — Smart Interactive Study Platform",
+  "short_name": "Knovia",
+  "description": "Smart AI study platform — structured explanations, flashcards, practice banks, A4 summaries, and mind maps.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07060E",
+  "theme_color": "#07060E",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
