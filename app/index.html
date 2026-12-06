@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Knovia" />
   <meta name="application-name" content="Knovia" />
-  <link id="knoviaFavicon" rel="icon" type="image/png" href="./icon-192.png" />
-  <link id="knoviaAppleIcon" rel="apple-touch-icon" href="./icon-192.png" />
-  <link id="knoviaManifestLink" rel="manifest" href="./manifest.json" />
+  <link id="knoviaFavicon" rel="icon" type="image/png" href="" />
+  <link id="knoviaAppleIcon" rel="apple-touch-icon" href="" />
+  <link id="knoviaManifestLink" rel="manifest" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Cairo:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -111,6 +111,39 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+
+    /* ================= SLEEK PLATFORM-THEMED SCROLLBARS ================= */
+    :root { color-scheme: light; }
+    [data-theme="dark"] { color-scheme: dark; }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-color) transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-thumb {
+      background-color: var(--border-color);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+      transition: background-color 0.2s ease;
+    }
+    [data-theme="dark"] *::-webkit-scrollbar-thumb {
+      background-color: rgba(167, 139, 250, 0.26);
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: var(--accent);
+      background-clip: content-box;
+    }
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
 
     html, body {
       margin: 0;
@@ -1125,18 +1158,23 @@
     /* ================= TABS ================= */
     .tabs {
       display: flex;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 4px 6px;
       border-bottom: 1px solid var(--border-color);
-      margin-bottom: 20px;
-      overflow-x: auto;
+      margin-bottom: 18px;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar {
+      display: none;
     }
     .tab-btn {
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
-      padding: 10px 16px;
+      padding: 7px 11px;
       font-family: var(--font-ui);
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
@@ -2507,6 +2545,511 @@
       --progress-grad: linear-gradient(90deg, #EF4444, #F97316, #FACC15, #F97316, #EF4444);
     }
 
+
+    /* 19. Midnight Gold (Dark Luxury) */
+    [data-palette="midnight_gold"] {
+      --bg-base: #FAF8F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EDE0;
+      --border-color: #E5D9BF;
+      --text-primary: #1A160C;
+      --text-secondary: #5C5138;
+      --text-muted: #877A5C;
+      --accent: #9A7B2C;
+      --accent-hover: #7D6220;
+      --accent-soft: rgba(154, 123, 44, 0.12);
+      --accent-glow: rgba(154, 123, 44, 0.28);
+      --accent-text: #FFFFFF;
+      --accent-2: #B8860B;
+      --active-text: #85681E;
+      --grad-brand: linear-gradient(115deg, #85681E 0%, #C5A03F 52%, #E5C76B 100%);
+      --progress-grad: linear-gradient(90deg, #85681E, #C5A03F, #E5C76B, #C5A03F, #85681E);
+      --orb-1: rgba(212, 175, 55, 0.14);
+      --orb-2: rgba(161, 124, 34, 0.10);
+      --orb-3: rgba(243, 229, 171, 0.08);
+    }
+    [data-theme="dark"][data-palette="midnight_gold"] {
+      --bg-base: #050507;
+      --bg-surface: #0D0D11;
+      --bg-subtle: #16151B;
+      --border-color: rgba(212, 175, 55, 0.18);
+      --text-primary: #FAF6EA;
+      --text-secondary: #B8AE96;
+      --text-muted: #7C735F;
+      --accent: #C5A03F;
+      --accent-hover: #D9B75A;
+      --accent-soft: rgba(197, 160, 63, 0.18);
+      --accent-glow: rgba(212, 175, 55, 0.36);
+      --accent-text: #0B0904;
+      --accent-2: #E6C975;
+      --active-text: #E6C975;
+      --topbar-bg: rgba(5, 5, 7, 0.84);
+      --grad-brand: linear-gradient(115deg, #A6822A 0%, #D4AF37 52%, #F3E5AB 100%);
+      --progress-grad: linear-gradient(90deg, #A6822A, #D4AF37, #F3E5AB, #D4AF37, #A6822A);
+    }
+
+    /* 20. Abyssal Navy */
+    [data-palette="abyss_navy"] {
+      --bg-base: #F2F5FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E3EAF5;
+      --border-color: #C7D5EB;
+      --text-primary: #0A1324;
+      --text-secondary: #3A4D6E;
+      --text-muted: #627799;
+      --accent: #1E3A8A;
+      --accent-hover: #172554;
+      --accent-soft: rgba(30, 58, 138, 0.11);
+      --accent-glow: rgba(30, 58, 138, 0.28);
+      --accent-text: #FFFFFF;
+      --accent-2: #2563EB;
+      --active-text: #1E3A8A;
+      --grad-brand: linear-gradient(115deg, #1E3A8A 0%, #2563EB 54%, #60A5FA 100%);
+      --progress-grad: linear-gradient(90deg, #1E3A8A, #2563EB, #60A5FA, #2563EB, #1E3A8A);
+      --orb-1: rgba(30, 58, 138, 0.20);
+      --orb-2: rgba(37, 99, 235, 0.14);
+      --orb-3: rgba(96, 165, 250, 0.10);
+    }
+    [data-theme="dark"][data-palette="abyss_navy"] {
+      --bg-base: #02050C;
+      --bg-surface: #070E1E;
+      --bg-subtle: #0D1830;
+      --border-color: rgba(59, 130, 246, 0.18);
+      --text-primary: #EBF2FF;
+      --text-secondary: #8DA4C8;
+      --text-muted: #566E94;
+      --accent: #2563EB;
+      --accent-hover: #3B82F6;
+      --accent-soft: rgba(37, 99, 235, 0.20);
+      --accent-glow: rgba(37, 99, 235, 0.42);
+      --accent-text: #FFFFFF;
+      --accent-2: #60A5FA;
+      --active-text: #93C5FD;
+      --topbar-bg: rgba(2, 5, 12, 0.84);
+      --grad-brand: linear-gradient(115deg, #1D4ED8 0%, #3B82F6 52%, #93C5FD 100%);
+      --progress-grad: linear-gradient(90deg, #1D4ED8, #3B82F6, #93C5FD, #3B82F6, #1D4ED8);
+    }
+
+    /* 21. Blood Velvet */
+    [data-palette="blood_velvet"] {
+      --bg-base: #FAF4F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3E4E7;
+      --border-color: #E4C7CE;
+      --text-primary: #210B10;
+      --text-secondary: #633843;
+      --text-muted: #8C606B;
+      --accent: #881337;
+      --accent-hover: #6B0F2B;
+      --accent-soft: rgba(136, 19, 55, 0.11);
+      --accent-glow: rgba(136, 19, 55, 0.28);
+      --accent-text: #FFFFFF;
+      --accent-2: #BE123C;
+      --active-text: #881337;
+      --grad-brand: linear-gradient(115deg, #881337 0%, #BE123C 54%, #FB7185 100%);
+      --progress-grad: linear-gradient(90deg, #881337, #BE123C, #FB7185, #BE123C, #881337);
+      --orb-1: rgba(159, 18, 57, 0.20);
+      --orb-2: rgba(190, 18, 60, 0.13);
+      --orb-3: rgba(244, 63, 94, 0.09);
+    }
+    [data-theme="dark"][data-palette="blood_velvet"] {
+      --bg-base: #090305;
+      --bg-surface: #13070B;
+      --bg-subtle: #1E0C12;
+      --border-color: rgba(225, 29, 72, 0.20);
+      --text-primary: #FDF2F4;
+      --text-secondary: #BE949E;
+      --text-muted: #845B66;
+      --accent: #BE123C;
+      --accent-hover: #E11D48;
+      --accent-soft: rgba(190, 18, 60, 0.22);
+      --accent-glow: rgba(190, 18, 60, 0.44);
+      --accent-text: #FFFFFF;
+      --accent-2: #FB7185;
+      --active-text: #FDA4AF;
+      --topbar-bg: rgba(9, 3, 5, 0.85);
+      --grad-brand: linear-gradient(115deg, #9F1239 0%, #E11D48 52%, #FB7185 100%);
+      --progress-grad: linear-gradient(90deg, #9F1239, #E11D48, #FB7185, #E11D48, #9F1239);
+    }
+
+    /* 22. Obsidian Jade */
+    [data-palette="obsidian_jade"] {
+      --bg-base: #F2F8F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E3F0EA;
+      --border-color: #C5DFD3;
+      --text-primary: #0B1F16;
+      --text-secondary: #38594B;
+      --text-muted: #608072;
+      --accent: #047857;
+      --accent-hover: #065F46;
+      --accent-soft: rgba(4, 120, 87, 0.11);
+      --accent-glow: rgba(4, 120, 87, 0.28);
+      --accent-text: #FFFFFF;
+      --accent-2: #0F766E;
+      --active-text: #047857;
+      --grad-brand: linear-gradient(115deg, #065F46 0%, #059669 52%, #34D399 100%);
+      --progress-grad: linear-gradient(90deg, #065F46, #059669, #34D399, #059669, #065F46);
+      --orb-1: rgba(4, 120, 87, 0.18);
+      --orb-2: rgba(16, 185, 129, 0.12);
+      --orb-3: rgba(52, 211, 153, 0.08);
+    }
+    [data-theme="dark"][data-palette="obsidian_jade"] {
+      --bg-base: #030806;
+      --bg-surface: #08120E;
+      --bg-subtle: #0E1E17;
+      --border-color: rgba(16, 185, 129, 0.18);
+      --text-primary: #ECFDF5;
+      --text-secondary: #8EB2A2;
+      --text-muted: #587A6B;
+      --accent: #059669;
+      --accent-hover: #10B981;
+      --accent-soft: rgba(5, 150, 105, 0.22);
+      --accent-glow: rgba(5, 150, 105, 0.42);
+      --accent-text: #FFFFFF;
+      --accent-2: #34D399;
+      --active-text: #6EE7B7;
+      --topbar-bg: rgba(3, 8, 6, 0.85);
+      --grad-brand: linear-gradient(115deg, #047857 0%, #10B981 54%, #6EE7B7 100%);
+      --progress-grad: linear-gradient(90deg, #047857, #10B981, #6EE7B7, #10B981, #047857);
+    }
+
+    /* 23. Charcoal Copper */
+    [data-palette="charcoal_copper"] {
+      --bg-base: #F9F6F3;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1E9E2;
+      --border-color: #E0D0C2;
+      --text-primary: #1F150F;
+      --text-secondary: #5E4A3E;
+      --text-muted: #877163;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --accent-soft: rgba(180, 83, 9, 0.11);
+      --accent-glow: rgba(180, 83, 9, 0.28);
+      --accent-text: #FFFFFF;
+      --accent-2: #C2410C;
+      --active-text: #B45309;
+      --grad-brand: linear-gradient(115deg, #92400E 0%, #C26A27 52%, #E5A067 100%);
+      --progress-grad: linear-gradient(90deg, #92400E, #C26A27, #E5A067, #C26A27, #92400E);
+      --orb-1: rgba(180, 83, 9, 0.17);
+      --orb-2: rgba(217, 119, 6, 0.12);
+      --orb-3: rgba(245, 158, 11, 0.08);
+    }
+    [data-theme="dark"][data-palette="charcoal_copper"] {
+      --bg-base: #080707;
+      --bg-surface: #121010;
+      --bg-subtle: #1C1817;
+      --border-color: rgba(217, 119, 6, 0.18);
+      --text-primary: #FAF5F0;
+      --text-secondary: #B8A496;
+      --text-muted: #806D60;
+      --accent: #C26A27;
+      --accent-hover: #D97E38;
+      --accent-soft: rgba(194, 106, 39, 0.20);
+      --accent-glow: rgba(194, 106, 39, 0.40);
+      --accent-text: #FFFFFF;
+      --accent-2: #F0A367;
+      --active-text: #F0A367;
+      --topbar-bg: rgba(8, 7, 7, 0.85);
+      --grad-brand: linear-gradient(115deg, #9A4D16 0%, #C26A27 52%, #F0B482 100%);
+      --progress-grad: linear-gradient(90deg, #9A4D16, #C26A27, #F0B482, #C26A27, #9A4D16);
+    }
+
+    /* 24. Phantom Plum */
+    [data-palette="phantom_plum"] {
+      --bg-base: #F8F5FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEE6F5;
+      --border-color: #DCD0E9;
+      --text-primary: #1A0F24;
+      --text-secondary: #56426B;
+      --text-muted: #7F6996;
+      --accent: #6B21A8;
+      --accent-hover: #581C87;
+      --accent-soft: rgba(107, 33, 168, 0.11);
+      --accent-glow: rgba(107, 33, 168, 0.28);
+      --accent-text: #FFFFFF;
+      --accent-2: #9333EA;
+      --active-text: #6B21A8;
+      --grad-brand: linear-gradient(115deg, #581C87 0%, #7E22CE 52%, #C084FC 100%);
+      --progress-grad: linear-gradient(90deg, #581C87, #7E22CE, #C084FC, #7E22CE, #581C87);
+      --orb-1: rgba(126, 34, 206, 0.18);
+      --orb-2: rgba(168, 85, 247, 0.13);
+      --orb-3: rgba(192, 132, 252, 0.09);
+    }
+    [data-theme="dark"][data-palette="phantom_plum"] {
+      --bg-base: #07030B;
+      --bg-surface: #100818;
+      --bg-subtle: #1A0E26;
+      --border-color: rgba(168, 85, 247, 0.18);
+      --text-primary: #F8F3FF;
+      --text-secondary: #AD98C4;
+      --text-muted: #74608C;
+      --accent: #7E22CE;
+      --accent-hover: #9333EA;
+      --accent-soft: rgba(126, 34, 206, 0.22);
+      --accent-glow: rgba(147, 51, 234, 0.44);
+      --accent-text: #FFFFFF;
+      --accent-2: #C084FC;
+      --active-text: #D8B4FE;
+      --topbar-bg: rgba(7, 3, 11, 0.85);
+      --grad-brand: linear-gradient(115deg, #6B21A8 0%, #9333EA 52%, #D8B4FE 100%);
+      --progress-grad: linear-gradient(90deg, #6B21A8, #9333EA, #D8B4FE, #9333EA, #6B21A8);
+    }
+
+    /* 25. Stealth Slate */
+    [data-palette="stealth_slate"] {
+      --bg-base: #F4F6F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E6EBF0;
+      --border-color: #CED7E0;
+      --text-primary: #111827;
+      --text-secondary: #475569;
+      --text-muted: #708096;
+      --accent: #334155;
+      --accent-hover: #1E293B;
+      --accent-soft: rgba(51, 65, 85, 0.10);
+      --accent-glow: rgba(51, 65, 85, 0.24);
+      --accent-text: #FFFFFF;
+      --accent-2: #64748B;
+      --active-text: #1E293B;
+      --grad-brand: linear-gradient(115deg, #1E293B 0%, #475569 52%, #94A3B8 100%);
+      --progress-grad: linear-gradient(90deg, #1E293B, #475569, #94A3B8, #475569, #1E293B);
+      --orb-1: rgba(100, 116, 139, 0.15);
+      --orb-2: rgba(148, 163, 184, 0.11);
+      --orb-3: rgba(71, 85, 105, 0.09);
+    }
+    [data-theme="dark"][data-palette="stealth_slate"] {
+      --bg-base: #06080B;
+      --bg-surface: #0E1218;
+      --bg-subtle: #161C26;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #64748B;
+      --accent-hover: #94A3B8;
+      --accent-soft: rgba(100, 116, 139, 0.22);
+      --accent-glow: rgba(148, 163, 184, 0.30);
+      --accent-text: #FFFFFF;
+      --accent-2: #CBD5E1;
+      --active-text: #E2E8F0;
+      --topbar-bg: rgba(6, 8, 11, 0.85);
+      --grad-brand: linear-gradient(115deg, #475569 0%, #94A3B8 52%, #E2E8F0 100%);
+      --progress-grad: linear-gradient(90deg, #475569, #94A3B8, #E2E8F0, #94A3B8, #475569);
+    }
+
+    /* 26. Carbon Teal */
+    [data-palette="carbon_teal"] {
+      --bg-base: #F2F8F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E2EFEF;
+      --border-color: #C4DEDE;
+      --text-primary: #0A1D1F;
+      --text-secondary: #39585B;
+      --text-muted: #608084;
+      --accent: #0F766E;
+      --accent-hover: #115E59;
+      --accent-soft: rgba(15, 118, 110, 0.11);
+      --accent-glow: rgba(15, 118, 110, 0.28);
+      --accent-text: #FFFFFF;
+      --accent-2: #0891B2;
+      --active-text: #0F766E;
+      --grad-brand: linear-gradient(115deg, #115E59 0%, #0D9488 52%, #2DD4BF 100%);
+      --progress-grad: linear-gradient(90deg, #115E59, #0D9488, #2DD4BF, #0D9488, #115E59);
+      --orb-1: rgba(13, 148, 136, 0.16);
+      --orb-2: rgba(20, 184, 166, 0.12);
+      --orb-3: rgba(45, 212, 191, 0.08);
+    }
+    [data-theme="dark"][data-palette="carbon_teal"] {
+      --bg-base: #040809;
+      --bg-surface: #0A1214;
+      --bg-subtle: #111E21;
+      --border-color: rgba(20, 184, 166, 0.17);
+      --text-primary: #EFFBFB;
+      --text-secondary: #8EB2B5;
+      --text-muted: #58797D;
+      --accent: #0D9488;
+      --accent-hover: #14B8A6;
+      --accent-soft: rgba(13, 148, 136, 0.22);
+      --accent-glow: rgba(20, 184, 166, 0.40);
+      --accent-text: #FFFFFF;
+      --accent-2: #2DD4BF;
+      --active-text: #5EEAD4;
+      --topbar-bg: rgba(4, 8, 9, 0.85);
+      --grad-brand: linear-gradient(115deg, #0F766E 0%, #14B8A6 52%, #5EEAD4 100%);
+      --progress-grad: linear-gradient(90deg, #0F766E, #14B8A6, #5EEAD4, #14B8A6, #0F766E);
+    }
+
+    /* 27. Espresso Noir */
+    [data-palette="espresso_noir"] {
+      --bg-base: #F9F6F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFE8DF;
+      --border-color: #DED2C3;
+      --text-primary: #1C130C;
+      --text-secondary: #5B483A;
+      --text-muted: #846E5D;
+      --accent: #78350F;
+      --accent-hover: #5C280B;
+      --accent-soft: rgba(120, 53, 15, 0.11);
+      --accent-glow: rgba(120, 53, 15, 0.26);
+      --accent-text: #FFFFFF;
+      --accent-2: #9A5B32;
+      --active-text: #78350F;
+      --grad-brand: linear-gradient(115deg, #5C280B 0%, #92400E 52%, #D4A373 100%);
+      --progress-grad: linear-gradient(90deg, #5C280B, #92400E, #D4A373, #92400E, #5C280B);
+      --orb-1: rgba(146, 64, 14, 0.15);
+      --orb-2: rgba(180, 83, 9, 0.11);
+      --orb-3: rgba(212, 163, 115, 0.08);
+    }
+    [data-theme="dark"][data-palette="espresso_noir"] {
+      --bg-base: #070504;
+      --bg-surface: #110C09;
+      --bg-subtle: #1B140F;
+      --border-color: rgba(180, 120, 74, 0.18);
+      --text-primary: #F8F3EC;
+      --text-secondary: #B5A08E;
+      --text-muted: #7C6858;
+      --accent: #A16234;
+      --accent-hover: #BD7642;
+      --accent-soft: rgba(161, 98, 52, 0.22);
+      --accent-glow: rgba(161, 98, 52, 0.38);
+      --accent-text: #FFFFFF;
+      --accent-2: #D4A373;
+      --active-text: #E2BA91;
+      --topbar-bg: rgba(7, 5, 4, 0.86);
+      --grad-brand: linear-gradient(115deg, #78350F 0%, #B06A38 52%, #E2BA91 100%);
+      --progress-grad: linear-gradient(90deg, #78350F, #B06A38, #E2BA91, #B06A38, #78350F);
+    }
+
+    /* 28. Eclipse Violet */
+    [data-palette="eclipse_violet"] {
+      --bg-base: #F5F4FB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E9E6F7;
+      --border-color: #D4CEEE;
+      --text-primary: #130F26;
+      --text-secondary: #49426E;
+      --text-muted: #726B99;
+      --accent: #4C1D95;
+      --accent-hover: #3B1378;
+      --accent-soft: rgba(76, 29, 149, 0.11);
+      --accent-glow: rgba(76, 29, 149, 0.28);
+      --accent-text: #FFFFFF;
+      --accent-2: #6366F1;
+      --active-text: #4C1D95;
+      --grad-brand: linear-gradient(115deg, #4C1D95 0%, #6D28D9 52%, #818CF8 100%);
+      --progress-grad: linear-gradient(90deg, #4C1D95, #6D28D9, #818CF8, #6D28D9, #4C1D95);
+      --orb-1: rgba(91, 33, 182, 0.20);
+      --orb-2: rgba(99, 102, 241, 0.14);
+      --orb-3: rgba(129, 140, 248, 0.09);
+    }
+    [data-theme="dark"][data-palette="eclipse_violet"] {
+      --bg-base: #040308;
+      --bg-surface: #0B0814;
+      --bg-subtle: #140F24;
+      --border-color: rgba(124, 58, 237, 0.20);
+      --text-primary: #F3F0FF;
+      --text-secondary: #9E94C4;
+      --text-muted: #685E8F;
+      --accent: #6D28D9;
+      --accent-hover: #7C3AED;
+      --accent-soft: rgba(109, 40, 217, 0.24);
+      --accent-glow: rgba(109, 40, 217, 0.46);
+      --accent-text: #FFFFFF;
+      --accent-2: #818CF8;
+      --active-text: #C4B5FD;
+      --topbar-bg: rgba(4, 3, 8, 0.86);
+      --grad-brand: linear-gradient(115deg, #5B21B6 0%, #7C3AED 52%, #A5B4FC 100%);
+      --progress-grad: linear-gradient(90deg, #5B21B6, #7C3AED, #A5B4FC, #7C3AED, #5B21B6);
+    }
+
+    /* 29. Matrix Noir */
+    [data-palette="matrix_noir"] {
+      --bg-base: #F3FAF4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E4F4E7;
+      --border-color: #C7E6CD;
+      --text-primary: #0B1F0F;
+      --text-secondary: #395D40;
+      --text-muted: #608568;
+      --accent: #15803D;
+      --accent-hover: #166534;
+      --accent-soft: rgba(21, 128, 61, 0.11);
+      --accent-glow: rgba(21, 128, 61, 0.28);
+      --accent-text: #FFFFFF;
+      --accent-2: #16A34A;
+      --active-text: #15803D;
+      --grad-brand: linear-gradient(115deg, #166534 0%, #16A34A 52%, #4ADE80 100%);
+      --progress-grad: linear-gradient(90deg, #166534, #16A34A, #4ADE80, #16A34A, #166534);
+      --orb-1: rgba(22, 163, 74, 0.16);
+      --orb-2: rgba(34, 197, 94, 0.12);
+      --orb-3: rgba(74, 222, 128, 0.08);
+    }
+    [data-theme="dark"][data-palette="matrix_noir"] {
+      --bg-base: #020603;
+      --bg-surface: #071009;
+      --bg-subtle: #0D1B11;
+      --border-color: rgba(34, 197, 94, 0.18);
+      --text-primary: #EEFCF1;
+      --text-secondary: #8AB394;
+      --text-muted: #537A5D;
+      --accent: #16A34A;
+      --accent-hover: #22C55E;
+      --accent-soft: rgba(22, 163, 74, 0.20);
+      --accent-glow: rgba(34, 197, 94, 0.42);
+      --accent-text: #FFFFFF;
+      --accent-2: #4ADE80;
+      --active-text: #86EFAC;
+      --topbar-bg: rgba(2, 6, 3, 0.86);
+      --grad-brand: linear-gradient(115deg, #15803D 0%, #22C55E 52%, #86EFAC 100%);
+      --progress-grad: linear-gradient(90deg, #15803D, #22C55E, #86EFAC, #22C55E, #15803D);
+    }
+
+    /* 30. Onyx Silver (Pure OLED Dark) */
+    [data-palette="onyx_silver"] {
+      --bg-base: #F6F6F7;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #ECECEF;
+      --border-color: #D8D8DF;
+      --text-primary: #111114;
+      --text-secondary: #4D4D57;
+      --text-muted: #787885;
+      --accent: #27272A;
+      --accent-hover: #18181B;
+      --accent-soft: rgba(39, 39, 42, 0.10);
+      --accent-glow: rgba(39, 39, 42, 0.22);
+      --accent-text: #FFFFFF;
+      --accent-2: #52525B;
+      --active-text: #18181B;
+      --grad-brand: linear-gradient(115deg, #18181B 0%, #52525B 52%, #A1A1AA 100%);
+      --progress-grad: linear-gradient(90deg, #18181B, #52525B, #A1A1AA, #52525B, #18181B);
+      --orb-1: rgba(161, 161, 170, 0.13);
+      --orb-2: rgba(113, 113, 122, 0.10);
+      --orb-3: rgba(82, 82, 91, 0.08);
+    }
+    [data-theme="dark"][data-palette="onyx_silver"] {
+      --bg-base: #020203;
+      --bg-surface: #0A0A0D;
+      --bg-subtle: #141418;
+      --border-color: rgba(212, 212, 216, 0.14);
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #696973;
+      --accent: #D4D4D8;
+      --accent-hover: #FFFFFF;
+      --accent-soft: rgba(212, 212, 216, 0.15);
+      --accent-glow: rgba(212, 212, 216, 0.28);
+      --accent-text: #09090B;
+      --accent-2: #A1A1AA;
+      --active-text: #F4F4F5;
+      --topbar-bg: rgba(2, 2, 3, 0.88);
+      --grad-brand: linear-gradient(115deg, #FFFFFF 0%, #A1A1AA 52%, #52525B 100%);
+      --progress-grad: linear-gradient(90deg, #FFFFFF, #A1A1AA, #52525B, #A1A1AA, #FFFFFF);
+    }
+
     /* ================= APPEARANCE SETTINGS UI ================= */
     .palette-grid {
       display: grid;
@@ -3128,6 +3671,475 @@
       font-size: clamp(54px, 10vw, 96px);
       font-weight: 900;
       letter-spacing: -0.045em;
+    }
+    .home-minimal-tagline {
+      margin: 4px auto 2px;
+      max-width: 720px;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.6vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.3;
+      animation: heroSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: 0.08s;
+    }
+    /* ================= 3-COLUMN RESIZABLE SUBJECT WORKSPACE ================= */
+    #subjectWorkspaceGrid {
+      display: block;
+    }
+    .ws-pane {
+      display: contents;
+    }
+    .ws-pane-body {
+      display: contents;
+    }
+    .ws-pane-header,
+    .ws-splitter,
+    .ws-right-launcher {
+      display: none;
+    }
+
+    body.subject-workspace-active .main-container {
+      max-width: 100%;
+      padding: calc(var(--nav-height) + 12px) 16px 14px;
+    }
+    body.subject-workspace-active .subject-context-bar {
+      margin-bottom: 12px;
+      padding: 10px 16px;
+    }
+
+    body.subject-workspace-active #subjectWorkspaceGrid {
+      display: flex;
+      flex-direction: row;
+      direction: ltr;
+      align-items: stretch;
+      width: 100%;
+      height: calc(100vh - var(--nav-height) - 104px);
+      min-height: 540px;
+      gap: 0;
+    }
+
+    body.subject-workspace-active .ws-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      min-width: 220px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    body.subject-workspace-active .ws-pane:focus-within {
+      border-color: rgba(167, 139, 250, 0.36);
+    }
+    body.subject-workspace-active #wsPaneLeft {
+      flex: 0 0 var(--ws-left, 24%);
+    }
+    body.subject-workspace-active #wsPaneCenter {
+      flex: 1 1 var(--ws-center, 44%);
+      min-width: 280px;
+    }
+    body.subject-workspace-active #wsPaneRight {
+      flex: 0 0 var(--ws-right, 32%);
+    }
+
+    body.subject-workspace-active .ws-pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+      min-height: 46px;
+      direction: ltr;
+    }
+    html[dir="rtl"] body.subject-workspace-active .ws-pane-header {
+      direction: rtl;
+    }
+    .ws-pane-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ws-pane-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ws-pane-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ws-expand-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .ws-expand-btn:hover {
+      border-color: var(--accent);
+      color: var(--active-text);
+      background: var(--accent-soft);
+    }
+
+    body.subject-workspace-active .ws-pane-body {
+      display: block;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 14px 15px 28px;
+      min-height: 0;
+      direction: ltr;
+    }
+    html[dir="rtl"] body.subject-workspace-active .ws-pane-body {
+      direction: rtl;
+    }
+
+    body.subject-workspace-active .ws-splitter {
+      display: flex;
+      flex: 0 0 12px;
+      align-items: center;
+      justify-content: center;
+      cursor: col-resize;
+      user-select: none;
+      touch-action: none;
+      position: relative;
+      z-index: 5;
+    }
+    body.subject-workspace-active .ws-splitter::before {
+      content: "";
+      width: 4px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--border-color);
+      transition: background-color 0.2s ease, height 0.2s ease, box-shadow 0.2s ease;
+    }
+    body.subject-workspace-active .ws-splitter:hover::before,
+    body.subject-workspace-active .ws-splitter.dragging::before {
+      background: var(--accent);
+      height: 72px;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    body.ws-resizing {
+      cursor: col-resize !important;
+      user-select: none !important;
+    }
+
+    /* Expanded single-pane states */
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-left #wsPaneCenter,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-left #wsPaneRight,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-left .ws-splitter,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-center #wsPaneLeft,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-center #wsPaneRight,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-center .ws-splitter,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-right #wsPaneLeft,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-right #wsPaneCenter,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-right .ws-splitter {
+      display: none !important;
+    }
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-left #wsPaneLeft,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-center #wsPaneCenter,
+    body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-right #wsPaneRight {
+      flex: 1 1 100% !important;
+      max-width: 100% !important;
+    }
+
+    /* Right-pane section switcher pills + launcher cards */
+    .ws-right-pills {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-base);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+    html[dir="rtl"] .ws-right-pills {
+      direction: rtl;
+    }
+    body.subject-workspace-active .ws-right-pills {
+      display: flex;
+    }
+    .ws-right-pill {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .ws-right-pill:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .ws-right-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--active-text);
+    }
+    [data-theme="light"] .ws-right-pill.active {
+      color: var(--accent);
+    }
+
+    body.subject-workspace-active .ws-right-launcher.visible {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 6px 2px;
+    }
+    .ws-launcher-card {
+      background: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: start;
+      color: var(--text-primary);
+      font-family: inherit;
+      width: 100%;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.24s ease, background-color 0.2s ease;
+    }
+    .ws-launcher-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 8px 22px var(--accent-glow);
+    }
+    .ws-launcher-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .ws-launcher-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ws-launcher-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .ws-launcher-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Compact internal view styling when inside 3-column mode */
+    body.subject-workspace-active #wsPaneLeft .page-header,
+    body.subject-workspace-active #wsPaneCenter .page-header,
+    body.subject-workspace-active #wsPaneRight .page-header {
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    body.subject-workspace-active #wsPaneLeft .page-title,
+    body.subject-workspace-active #wsPaneCenter .page-title,
+    body.subject-workspace-active #wsPaneRight .page-title {
+      font-size: 18px;
+    }
+    body.subject-workspace-active #wsPaneLeft .page-subtitle,
+    body.subject-workspace-active #wsPaneCenter .page-subtitle,
+    body.subject-workspace-active #wsPaneRight .page-subtitle {
+      display: none;
+    }
+    body.subject-workspace-active #subjectWorkspaceGrid:not(.ws-expanded-left) #wsPaneLeft .sources-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    body.subject-workspace-active #subjectWorkspaceGrid:not(.ws-expanded-left) #wsPaneLeft .source-card {
+      padding: 14px;
+      gap: 10px;
+    }
+    body.subject-workspace-active #subjectWorkspaceGrid:not(.ws-expanded-left) #wsPaneLeft #openAddSourceBtn {
+      padding: 8px 14px;
+      font-size: 12.5px;
+      width: 100%;
+    }
+    body.subject-workspace-active #subjectWorkspaceGrid:not(.ws-expanded-center) #wsPaneCenter .split-layout {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    body.subject-workspace-active #subjectWorkspaceGrid:not(.ws-expanded-center) #wsPaneCenter .chapter-sidebar {
+      position: static;
+      max-height: 170px;
+      padding: 12px;
+    }
+    body.subject-workspace-active #subjectWorkspaceGrid:not(.ws-expanded-right) #wsPaneRight .grid-4,
+    body.subject-workspace-active #subjectWorkspaceGrid:not(.ws-expanded-right) #wsPaneRight .grid-3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    body.subject-workspace-active #subjectWorkspaceGrid:not(.ws-expanded-right) #wsPaneRight .grid-2 {
+      grid-template-columns: 1fr;
+    }
+    body.subject-workspace-active #wsPaneRight #perfSubpageBar {
+      display: none !important;
+    }
+    body.subject-workspace-active #wsPaneRight .tabs {
+      gap: 2px 4px;
+      margin-bottom: 14px;
+      overflow-x: hidden;
+      flex-wrap: wrap;
+    }
+    body.subject-workspace-active #wsPaneRight .tab-btn {
+      font-size: 11.5px;
+      padding: 6px 8px;
+      line-height: 1.25;
+    }
+    body.subject-workspace-active #wsPaneRight .page-header .select,
+    body.subject-workspace-active #wsPaneCenter .page-header .select {
+      min-width: 140px !important;
+      max-width: 100%;
+    }
+    body.subject-workspace-active .ws-pane-body::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    @media (max-width: 980px) {
+      body.subject-workspace-active #subjectWorkspaceGrid {
+        flex-direction: column;
+        height: auto;
+        min-height: 0;
+        gap: 14px;
+      }
+      body.subject-workspace-active #wsPaneLeft,
+      body.subject-workspace-active #wsPaneCenter,
+      body.subject-workspace-active #wsPaneRight {
+        flex: none !important;
+        width: 100%;
+        min-width: 0;
+        max-height: 75vh;
+      }
+      body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-left #wsPaneLeft,
+      body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-center #wsPaneCenter,
+      body.subject-workspace-active #subjectWorkspaceGrid.ws-expanded-right #wsPaneRight {
+        max-height: none;
+      }
+      body.subject-workspace-active .ws-splitter {
+        display: none !important;
+      }
+    }
+
+    @media print {
+      body.subject-workspace-active #subjectWorkspaceGrid {
+        display: block !important;
+        height: auto !important;
+      }
+      body.subject-workspace-active #wsPaneLeft,
+      body.subject-workspace-active #wsPaneCenter,
+      body.subject-workspace-active .ws-splitter,
+      body.subject-workspace-active .ws-pane-header,
+      body.subject-workspace-active .ws-right-pills,
+      body.subject-workspace-active .ws-right-launcher {
+        display: none !important;
+      }
+      body.subject-workspace-active #wsPaneRight,
+      body.subject-workspace-active #wsPaneRight .ws-pane-body {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        height: auto !important;
+        padding: 0 !important;
+      }
+    }
+
+    .pass-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pass-input-wrap .input {
+      padding-inline-end: 44px;
+    }
+    .pass-toggle-btn {
+      position: absolute;
+      inset-inline-end: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 0;
+    }
+    .pass-toggle-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .contact-archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    .contact-archive-item {
+      background: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .contact-archive-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
     .home-minimal-desc {
       margin: 0;
@@ -3799,6 +4811,125 @@
         bottom: 20px;
       }
     }
+
+    /* ================= AI PODCAST STUDIO ================= */
+    .podcast-lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .podcast-lang-card {
+      background: var(--bg-base);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 13px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: start;
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: var(--transition);
+    }
+    .podcast-lang-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .podcast-lang-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .podcast-lang-title {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .podcast-lang-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .podcast-player-card {
+      background: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .podcast-speakers-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+    .podcast-speaker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      transition: var(--transition);
+    }
+    .podcast-speaker-pill.speaker-a { border-color: rgba(168, 85, 247, 0.45); color: var(--active-text); }
+    .podcast-speaker-pill.speaker-b { border-color: rgba(236, 72, 153, 0.45); color: var(--accent-2); }
+    .podcast-speaker-pill.speaking {
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      transform: scale(1.03);
+    }
+    .podcast-transcript {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    .podcast-turn {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-base);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .podcast-turn:hover {
+      border-color: var(--accent);
+      background: var(--bg-subtle);
+    }
+    .podcast-turn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .podcast-turn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .podcast-turn-speaker.sp-a { color: var(--active-text); }
+    .podcast-turn-speaker.sp-b { color: var(--accent-2); }
+    .podcast-turn-text {
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+    }
+    @media (max-width: 640px) {
+      .podcast-lang-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body class="outside-subject">
@@ -3879,7 +5010,10 @@
             <span class="top-menu-item-left"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACf0lEQVR42u2bvW7UQBDHf7t2EB8NJ9KRNLwCgtQ0ieApeAw6oER5CMQL0FPRIiHqCCFBAQVVrogiSC7npfAs2Vhc2PX5HCbMSKuT727/3vl5Pzwer2Mc81JKrJGi3vwF1c0yN4J+ADaAe8BaZr0Z8B74lmios0o+d4B9caKk7APbHS1V5oAa2BOHjoCTzHIkdfZEw2l0HmACTJMJLffqx/9PRWNlw9WPAKPp2Xg3xirgR+wN/+IkPQqAS7tGGwADYAD0W628/X1WiXBZAFTAfNl6mgHMgavAtYI6U6n3O8DSCMBL458Bj4Eb4pD7S7cPwFfgCfBGdJpVj81JEgmWxgIxIpx0givE8dCzHAKboue1rQJxAnsoXfm40PkZcB3YkmOvfRIMhStBHD7+f74PcHYjZAAMgAEwAAbAABiARcHQ0jG2ZgCDxNhaAbjEiUmBxg/gp/YeEGPjHeAFbTY3N8Y+BF4CzxkpmzM0gBghbQKvJVwssVvAU+AL8Eo01QwHnwDYEudnhTH2sTj8SOOEWC+IlUtj7ErrHOAHWALtRsgAGAADYAAMgAEwAAbAABgAA2AADIABMAAGwAAYAAOgEsCyj7ND4fcXpbkQQMXpC4ql1rD40bjvqRnO6aE1/TJQoatbJ437lPxwQv4j8kZ0PspxfA/XAQfAd+AmbQIlN38wB65I3YOOJnIuL+2cFwJ14uuZnhQd36Xf66fvgHXO5hOjs9sMt3Ey6q/LOfu0dTf1Ob3KkfJd4E5mD3C0b2C/pU2pdbe5xuPbwH2G2Tobj9eAB7SZ7JDZAz4DHzhnO+4yq4JbwUrjC89VrPknoarwBCFj8lzF9nlHeR4zdOeMX2qM++JO7UGvAAAAAElFTkSuQmCC" alt="" class="ui-icon-img" /><span>Performance</span></span>
           </button>
           <button type="button" class="top-menu-item" id="installPwaMenuBtn" role="menuitem">
-            <span class="top-menu-item-left"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span id="installPwaMenuTxt">Install App (PWA)</span></span>
+            <span class="top-menu-item-left"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADQ0lEQVR42u2bv2sUQRTHP7u35+EPDIgRLQQLSRCxFES0MFr5B4gign+CWgQbQSysRBAL/wMVERstbFQsjFaSxh+YVjGKCRbKyXm3a7HzcDj2Lpu9mdvZ2xkYQrK5nfe+8977vvdmDvyo9wgqsEZSZXAbBt7TAMIqW0AItArsZAB0gJ72e1IFAETQbcBV4ASwueBabWABuAJ8tgWCjR1vAs+VsCbmO2CLAiBwXXmAvUrwv0BXmXHR2VHvOqzFBGMjsgREpISWnyaYoGlzx0yPxLCpWvP9kJoPD4AHwAPgAfAAeAA8AB4AD4AHoKajaDXYGFDshEBsumTV1oyGrJ3wv3tkFYAgx0KrFgD4qXoLXZNVY1RA+QSYA04CUwOeT/X9bdRSGOAasDxAyd/AM+CxzdJZzPoM5lpdpufFPlmtAPBUuUCbtOWVNbsWlOsOWe+Per64XqsLC5jiR/W5ULlQ1rQZBLNmqJ4v2WS3UIGwW/miND3LNnuxtl/AASWjNXqXF+8HPjkAgqy9DBwZV24j5r0TeKUE6JSo/HtgxmbwGwbCRuChJlA8ZuVfANtHTOqMpNG3NH+0CUKsKX8X2DDunc9iBgFiXhOyZ0l5ee+NjPUpEwQxv7NaPDCZC+iAXlijHim9sJoDfhhkCAGyDZzS1nLykDTSaHLJAAjy2W/AUfXuJo6PSKPJhRFoUpT/AMyWFelHpclNwKMCNCnKvwSmq6Z8Fk3ezkmTOs3dJ71aUyrNmaTJy2vQZKwFvJuT1LbTafKcFg/EJeK+QHnJVZozFRyPAysZFtAGTrtOc6ZAmAUeAF+Ar8AT4GBVg11RhoD05tfWAc8meoR9yobU9Iyi9Ht/QYH/d32nJM8oHSxXkjAjSslhQ0B6Y3OHY6DIjq8Ar1VeYeyARLrBe4A3uHsoInMR2JfXEoKcACSkR0/HVLrqqjvI9dy3wKG+lHskX9pFevrSY3yNz1HbZjN5rCBvsGhVpDAJNIttmYyWVfveTu4AGBaItBOXklYiY7OVt0Q5d32V9BJCUwUaV2NBrBTvAt9NWa4ULfMVyAFkXs9bXQbrcJUYOK/mtIMukahM8B5wR5O5lrWA1WaGy7mAqW+r+lGb8Q94uY6g8hz8FwAAAABJRU5ErkJggg==" alt="" class="ui-icon-img" /><span id="installPwaMenuTxt">Install App (PWA)</span></span>
+          </button>
+          <button type="button" class="top-menu-item" id="contactUsMenuBtn" role="menuitem">
+            <span class="top-menu-item-left"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACpklEQVR42u2bu27UQBSGP483IIKQQoeggDwAFIguaaAEpEg0PALPgOiouVTc6lRUFLwCdEhBJIoiAUKh4gEQSFnbS8GZ6GCc9XrXntgz80sj7Y7H0v6Xua3HEBEREREwkob1Q8ekToyRx+QrOdoPBihUw1PS0CdkwG/13QBFosgvA/eAO8BF4IRnAhwA+8Ab4CXwS7gDcAnYkj4SQvkonEmAM8A74IqolEp94uEAOAFySfcnYC0F7gN3gbFcMEoA34oRg8fAeeAgAb5KHHx0/SjYAf9bImqMCBOZqVsc+J4EA+xJJIqQiEvZS2Xk35CFQhpK9KXbP7BT4WvpCplME77O/7lwnAjnxC4Jl4BnquHYQ/Ka03PhbFALH4CbwGelVu6J65bHF+C22gcddvlUTYUrwAtP0qB/+yvgrHAcafLranDQG6Ahp+Eo18sc1+2U8FR2g0jfGHIaprm+JJ+XgSd26i+k8Q5wY8BpmNX168C2tCuoUO0xcHpgaZjV9UcV9/yj4NDSMK/r+jdPVbPPaVjE9ck0AfqehjZcrxWgr2loy/WZBehLGtp2vZEAx52GLlyfSwDXaejS9bkFcJWGrl1fWICu0uDK9VYEWDQNufprKnfseqsCNEnDLZWGquLK9dYFaJqGh8Au8FPKrtStOHK9MwGapMEAF6QYx653KkBdGgxwskS6XNe1604EqErDRs3jt0Ta7HTs+mFJHD0ZytV/cFvAW+AD8EPqzgHXZAC8WnFPZ3AlgH4gaVpqNzgByo+lEkXSdhPjivhxCtArGAJHFCAKEAWIAgQvQBYw/8wA39VCJBTYxdi+ATYDTEIunDftUdn3wGXCOiq7DazZi6v8PUAc0mHpVdSGJNjj8sG/MFHeGQb7ykxVQx8R9NY/IiIi4j/8AQdNbG/W4/sQAAAAAElFTkSuQmCC" alt="" class="ui-icon-img" /><span id="contactUsMenuTxt">Contact Us</span></span>
           </button>
           <button type="button" class="top-menu-item" data-view="settings" role="menuitem">
             <span class="top-menu-item-left"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAETklEQVR42u2bPWgUQRTHf7cXFSUG/AgiqIWm0OBnoRBL7SRN/CoUtBaNIGhnKdgZtNNC8AsU1FJLGzEpI0qwEAuxEAsN5lBjbvcs7j0Zxou52327N8dlYLkrdt+8958373MGFsfi6OpRMqQTGdJbaNSARH7bPqJOnrtkwEAi/4eA3UBvzkJXgNfAqwY8FDrKjuDjoo5FPuMyt8tL4cIfBH4JQzEwV9ATy5y/hIdCQVCDtwr4LIzMtUEDdM7PwkthRliRvtZG4X0QxorSAkV5GzALVB131I4nER5+A4OOdua++s+EgWobha95PDzPWwuU8KGAhPdBGM4LBFWtpcCUqF4cEACx8PQOWJaHQeyR3wsBrr6vBZc8nk0MXwSsA746aIcGgGrlNLDe0iDqfroZ8Or7bvG2lS1QAntE8JCFd7dCDOyzAEE/ftEBq+/bgpdZAdAPj+YkfOI9eYBwMi0IakBWAB8M3V4i+7Q6D9NzRmCoof4o6XnLblERu2wY71cbgDEtT7zAu1nmu9KqW1S0NgLfjdyeClgB7gLHJZ/oB9YCW4FjwB1gxvsmq1v8AWxuxS3q6t83WA136zwAtjQx/xZn7qzgK++Pm7UF+sJ+J9PKmqnVgFFvjrKjaboyZU9NzzlCWIBwoBkQysLQhMHq+8L3NKmCkQPEWUM+JoVueT6DqJOeMpz0odBckiI5WSK/Dw35OTOfFqga9gGfMro99esVMaRpY3LdIhuEVpZ4IZbnC7DG2Xr/7P2rBmiry7xnEIrqt3cN3LHKdMPnS1dnk7gMK8t7WFDOkpb2CI0RQ480Cwyo7JEDwBFgubyYtphQE2Rj4K0zcdqhC/FWaJYztMNKQm+pLM5fAHTsNOy1VaR2QEaa+u03oWnVVxxs1FsrqrEZwkgaATBlCEIvsNoAWP12tWHPsQS8adTcfCr19SjjPtO9ut2gLKWucIdjW7LYpwj4CTxRTVAAysB7KXtl7bYqeCOOBc5Cqya0stqTRGS7Lmly2ZVTA4M1EizEAQVCG40CoUSCvL756gMaGJwJIBQuOaHwI0N+Tv+vNlByMrLJQJKhUUM+JhwZFww9DxhFXvr9+RTp8KhhOpxIit9STeBxDgWRgSY0YEDetSyI3G8lL9GV2WyUG/glsXteSaxf/h+XpKdiXBKbSWOMVRWv5FCkbFQUTXIoimrmeDlNVqpo9YrP7NSy+Acp7afqFitiJzq4MXLUqjv0sgNbYy8se4N7Ra06BYCqNHRNO8S3DbtEea/+LSvh1S1G1A8dTBP+AYmv1A9zRBieGFO3eDFgW6A8XWi1F9iKW1xG/SBSqIekpqTml8upUd1PwwFqgfJyyHLv/w+E5wGBoDw8y1t4N08YJJyjslrr30YBR2VdhMcCcIuFH5Z2DWLXHpd3ke7KCxM+CEPU7+905JUZ60tTu4CVOQM/Q/3S1HgDHtoyuvranG8Yu/Li5OJYHB08/gDJ9GkaA2Sr1wAAAABJRU5ErkJggg==" alt="" class="ui-icon-img" /><span>Settings</span></span>
@@ -3912,16 +5046,15 @@
     <div class="subject-context-bar no-print" id="subjectContextBar" style="display:none;">
       <div class="subject-context-top">
         <div class="subject-context-left">
-          <button type="button" class="btn btn-outline btn-sm" id="backToSubjectHubBtn" style="display:none;">← Back to Subject</button>
           <span class="subject-badge-pill">ACTIVE SUBJECT</span>
           <strong id="subjectContextName" dir="auto" style="font-size:16px;"></strong>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="openSubjectPerfBtn" title="View performance &amp; analytics for this subject">Performance</button>
           <button class="btn btn-secondary btn-sm" id="openGlobalSearchBtn" title="Search across all sources in this subject (Ctrl+K)">
             <span>Search</span> <span class="kbd-hint">Ctrl+K</span>
           </button>
           <button class="btn btn-secondary btn-sm" id="openExamPlannerBtn" title="Plan your study schedule before your exam">Exam Planner</button>
-          <button class="btn btn-danger btn-sm" id="deleteActiveSubjectBtn" title="Delete this subject and all its sources">Delete Subject</button>
           <button class="btn btn-outline btn-sm" id="backToSubjectsBtn">← All Subjects</button>
         </div>
       </div>
@@ -4051,11 +5184,14 @@
       </div>
       <div class="home-minimal-stage">
         <h1 class="home-brand-wordmark" aria-label="Knovia"><span class="knovia-wordmark-text" dir="ltr">Knov<span class="knovia-star-i">&#305;<svg class="knovia-i-star" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="knoviaIStarGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--accent-2)"/></linearGradient></defs><path fill="url(#knoviaIStarGrad)" d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4Z"/></svg></span>a</span></h1>
+        <p class="home-minimal-tagline" id="homeTaglineText">
+          Your intelligent companion for every step of your study journey.
+        </p>
         <p class="home-minimal-desc" id="homeDesc">
           Smart AI study platform — structured explanations, practice banks, A4 summaries, and mind maps.
         </p>
         <div class="home-minimal-cta-wrap">
-          <button type="button" class="btn btn-primary btn-lg" id="homePrimaryCtaBtn">+ Add Subject</button>
+          <button type="button" class="btn btn-primary btn-lg" id="homePrimaryCtaBtn">Get Started</button>
         </div>
       </div>
     </section>
@@ -4117,6 +5253,19 @@
       </div>
     </section>
 
+    <!-- ============ 3-COLUMN SUBJECT WORKSPACE (LEFT: SOURCES | CENTER: EXPLANATION | RIGHT: OTHER SECTIONS) ============ -->
+    <div id="subjectWorkspaceGrid">
+      <!-- LEFT PANE: SOURCES -->
+      <div class="ws-pane ws-pane-left" id="wsPaneLeft">
+        <div class="ws-pane-header no-print">
+          <div class="ws-pane-title-wrap">
+            <span class="ws-pane-title" id="wsTitleLeft">Sources</span>
+          </div>
+          <div class="ws-pane-controls">
+            <button type="button" class="ws-expand-btn" data-ws-expand="left" id="wsExpandLeftBtn" title="Expand Sources">⤢ Expand</button>
+          </div>
+        </div>
+        <div class="ws-pane-body" id="wsBodyLeft">
     <!-- ============ VIEW 0: SOURCES (SCOPED TO ACTIVE SUBJECT) ============ -->
     <section class="view-section" id="view-home">
       <div class="page-header">
@@ -4137,6 +5286,22 @@
       <div id="sourcesContainer"></div>
     </section>
 
+        </div>
+      </div>
+
+      <div class="ws-splitter no-print" id="wsSplitterLeft" role="separator" aria-orientation="vertical" title="Drag to resize • Double-click to reset"></div>
+
+      <!-- CENTER PANE: EXPLANATION -->
+      <div class="ws-pane ws-pane-center" id="wsPaneCenter">
+        <div class="ws-pane-header no-print">
+          <div class="ws-pane-title-wrap">
+            <span class="ws-pane-title" id="wsTitleCenter">Explanation</span>
+          </div>
+          <div class="ws-pane-controls">
+            <button type="button" class="ws-expand-btn" data-ws-expand="center" id="wsExpandCenterBtn" title="Expand Explanation">⤢ Expand</button>
+          </div>
+        </div>
+        <div class="ws-pane-body" id="wsBodyCenter">
     <!-- ============ VIEW 1: EXPLANATION ============ -->
     <section class="view-section" id="view-explanation">
       <div class="page-header">
@@ -4146,12 +5311,55 @@
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <select class="select" id="expSourceSelect" style="width:auto; min-width:220px;" aria-label="Select source for explanation"></select>
-          <button class="btn btn-danger btn-sm delete-active-source-btn" title="Delete selected source">Delete Source</button>
         </div>
       </div>
       <div id="explanationContent"></div>
     </section>
 
+        </div>
+      </div>
+
+      <div class="ws-splitter no-print" id="wsSplitterRight" role="separator" aria-orientation="vertical" title="Drag to resize • Double-click to reset"></div>
+
+      <!-- RIGHT PANE: OTHER SECTIONS -->
+      <div class="ws-pane ws-pane-right" id="wsPaneRight">
+        <div class="ws-pane-header no-print">
+          <div class="ws-pane-title-wrap">
+            <span class="ws-pane-title" id="wsTitleRight">Sections</span>
+          </div>
+          <div class="ws-pane-controls">
+            <button type="button" class="ws-expand-btn" data-ws-expand="right" id="wsExpandRightBtn" title="Expand Section">⤢ Expand</button>
+          </div>
+        </div>
+        <div class="ws-right-pills no-print" id="wsRightPills">
+          <button type="button" class="ws-right-pill" data-ws-right="launcher" id="wsPillLauncher">⊞ Sections</button>
+          <button type="button" class="ws-right-pill" data-ws-right="practice" id="wsPillPractice">Practice &amp; Exams</button>
+          <button type="button" class="ws-right-pill" data-ws-right="summaries" id="wsPillSummaries">Summaries</button>
+        </div>
+        <div class="ws-pane-body" id="wsBodyRight">
+          <div class="ws-right-launcher no-print" id="wsRightLauncher">
+            <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:2px;" id="wsLauncherHint">Choose a section to open here:</div>
+            <button type="button" class="ws-launcher-card" data-ws-right="practice">
+              <span class="ws-launcher-left">
+                <span class="ws-launcher-ico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFqElEQVR42u2bS4gcZRDHfz0z2SRizGw0cTFqTkYFwUdQQQ8+oyZK0IgiinpR0Ks5CIIHRY0oxgfiQRDFxYvuRRElYCBqBGOCRhNFfIIYJIIRjWSzO9szHrqKFB/d06+ve3qNDc0w3T39Vf3rXfUNHONH0PB3DuYTmK0KAG3PFw0IjLS6nt57CJhz3t1IAFpAH1gDbAHOFskFJdR+APwBPA+8ZNZopA8JgOXAAUO8z/PmKs2h5cFGB8DVwApg1iPjsyL1u6qUYCejlNXB9RPs8Xi57tMRtuV9i5yIEDjaFwBhUT/RyWjfYQa7DSoS0iDh+yAGsNAnANbx3ACsB84AxuR37wBP1ehv+sDF4mhD+b4f+AiYEqdZCIRhvuEcYEeCjU6a5++Raz2PPmBOPt8361yf8Ox+4M4izrIzRPIXAB8A48bGAiGsA0ybGF1VrO47jnrOSL9lTOEU4HXgJODZPJrQSUholgBvCvM9YEGMvU0YpvcYZznnifkQWAh8bmhbbiJP2wFqIOaxS7S2lE/YZEKRq2662AHx/iqJJyvIAT4FTjTMTg4xNb22PU+IDxK+fyaZXT/BpkK5/qA4woXADHAJcL4AWTQyqFb9CrwrGtUHVgNfAIsTaB8Y2s4CfsybQeoLx4GDjrTjtCAUP3BVDRGgC+yWtcMMjnNDEYeoKnMqcDgFAHtvGngAWFpRqr0W2JeBeWsGd2RN9DoliRtIpvaMgLAT+K1kFaeauBQ4FzgvISLUlgpnAaEPrAQ2VpQJDqpg3gcACkLbMRefxVoVjRavAPiqLEfWxjqmj45HO21iq65yAKpyUH1T6zcaACVyxqMWBJJZNloDlNlp4D6pyX1EAAX0QuAVKcpqM4k8maBmXK9VSM9zBXoMuTPBVkkntaJCAE6uQ/pFTUBr8nXAy8A2T9FAmb0UuC2m7m+MCTT17EnBdHsdxZDtDVSR/3cK0tEiatzWlgjVpqIpEUnNch/wSxGTnI8mYOl7VbpYbSPc1Bll3SYQeMwatT9whGh89pZzf84Rbv+/ZAKW+RuBrRztS04Q9Sa7wE/AxyKkWBA6JW0vkIRl25BMUJsmE8DDwKqS9YMyP2OYXyRgbAIeApaZ5/dItrqTlCZpHh+gzce3cxK/lmy9vaRTf3cEuE7eqTOLzQ59PUPnX8CZaSZYJBWezAnAmhIAWObXyfvG5Nxi6HJp1kJtKs5ki5qA9v1vIZrCbB8SdrTAGScaW5VV+5uI5oWLiQY3x4lmWbO0xwK5fpkUV4dIaNiWCYM6J4g7+yVUPkntxxyAu0TDnLjiSXn4h2iGmFhfFAGgb+wsK0hlmddewf0OQ+MJIKggfjbAeQPAMpd2+pC87hZ5VO7tEo8fDAFBfcAjaWbfpExwGPOPmXtpIEzL54fiM4a22JsCgGX+Wof5xx3p9hJAWEY0WVbmT8jSW2gCAHmYHwwBAaLNEi8a5lMTr1EDUIT5OBC6RdvsowSgDPMuCHsl7W6Lw8vcUhsVAKFxWC7zT+RojOozu6VXmXuuMAoA7B6DaxzmNxdgfgfRtp1CzdS6AdDE6LBH5jM7vCYAoBnk3U6GNxLm6wZA7f5LJzsbGfN1A6DEv2BsdcMo1d6WsjOyQB3HN2bdK8i2pU13qn4ifYG/KfGHilZMi+sg0d5b39td4tb91lxbTfp2GMv8eqntvf6bRG3xafxvfo4Lfaebdb9L6RZ5t/kkyQTAaaJaeer9vA7wB9PPW5nid2brYN5tc9/qEBBmrPvTTu3bvWfWvFzer7vBe6apGdbJfBwIv1cUCabMehtTnt1aFfNBCgihqOe90phYJW2lMjN7bXB+BVzJ0e35bwAXEW2S/l4ixNfiG/amTXiqAMCCoMcS/O0sC4A/nUijXVuGDFioEwB9pk2Jf2bloMNOeoMYU2AUAJR5Pst4rXIp/38MOf4FQAYas6PkudwAAAAASUVORK5CYII=" alt="" class="ui-icon-img" /></span>
+                <span>
+                  <div class="ws-launcher-title" id="wsLaunchPracTitle">Practice &amp; Exams</div>
+                  <div class="ws-launcher-desc" id="wsLaunchPracDesc">Quizzes, comprehensive exams, mistake bank &amp; flashcards</div>
+                </span>
+              </span>
+              <span class="settings-hub-arrow" aria-hidden="true">›</span>
+            </button>
+            <button type="button" class="ws-launcher-card" data-ws-right="summaries">
+              <span class="ws-launcher-left">
+                <span class="ws-launcher-ico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAERUlEQVR42u2bv2sUQRTHP7u3ETFicgmiooUogqkUNIXYiZ1tCi1NoZVNbMRCUMR/wL9AFEn+AlETLcQIxh+goGIUIaTRYIyFBC+5XYt7g+OSu93bfXO7ZzLwmFz29ubNd9578503M7BRNsq6Ll7O930RgCjjb9S7EbjKerUATySUz0eB48BBoN+yhrTlF3BBas+yong7pSh250aAaVE4j9SBgRaD4ZWt833AhNWBEFjJIDWpF4BqbNQ94DKwtyzuZpQaAGak4ysyellHPpR6MQaA6ex94CMwWDQIRqkKMClK1xRMPwmAO/L8BbC9SBACqS8qdj4NABOWhb0uCgQTgAaB76JQ2EEAImDZNQh+irl+RPw/LCAqB8AqcBh4ICDUNUFoBYCZk0/J30VNSU5B8FuYf10aH7JmAv43EJKYW68wvDKQEicg+Cmel4n3q4Pg031FFYRuBEAVhKIB6AE2rcE9llLkF1RAKAoAs/TtBXbG/gfwMPa547ODGYmqsLVIkQVG1oIqAkalvUBqX6zipTz/bbHQZmIo+itrAeWXHYBVqe/FmKdRfB/wIcPvvgV25QWhEwDY+YRDTUCoAteBN5I7+C76NJNvkl2aEkvwk/iLl+CjVeCz1C7osPHXx8AJcQOzCvRjKbH+lO2HwBYJpMtltwDbFa5agc239AiKTJZ2AgAbhEuxCO/HUmXtSFcBYINwG9jdhJJnka4BwAZhAbgh83tPJ0y9qCDYKjCa8gn4kpIdxkuzfYfSWkB8enS971BMhE05AMEaHUpbjLUmWk3gyIQjh8BU2gAg8bvaAEQdSKCoxqJAWSkPeAbMxxKrWsF6D3DMBRB5g2Bd5GwH4sOo1V67+w5OADBz97RFWoIcxKWZ2BR5OtZ2ZgB8JfMHmLM6n7R+zyJ1C4Q5LRfTiAEGxGGpaw7NvybWMKw1gFoAhJLAuAtcA75mmLuTXNIDdgBXpK1QAwBNKmyeh8BPRxbQJ51Oq8sPYL/Ua1JhTR7gWTy+2sG1Qil4AFZKK8JtUSVa2gCYiN3OnJuatroomgCYPJ6f432vWwEwys8DN2WeDlPGja3AaeAkxZ5DyMwEjdkvAQdytDmZwO40juA4YYLG558AszR2dQx1TZIKsFnev6W8gGqLxbXqXFceZramzDCPCwQyqlGL1ZeWC0wpuoDRddaKc22lxExiYxV4L2wqSmCNfcCjjEHwDI2dIa2EigHinfShksWSDTjn+Xc3Nynw5A1cmjvP55JmOy9hdCIaWdVZ/u7NeSUnQgYE45KLtJkSX4t2jqF7VNalGB3HNKizq8PSrjs/aemtsk9ojss/R+e4vLbULb+fEV1VD3cavrANGCf/hQlNsYPnuOioRfKakiatKzNaMi06tc1w816aOkLj0tQQ2S5N5aHfS8JRntI4UIWVLXJOp8t4ba6SNcDldYu8FyfzrlhDSna9bqNslC4qfwA+asMLqPQwDAAAAABJRU5ErkJggg==" alt="" class="ui-icon-img" /></span>
+                <span>
+                  <div class="ws-launcher-title" id="wsLaunchSumTitle">Summaries</div>
+                  <div class="ws-launcher-desc" id="wsLaunchSumDesc">A4 study sheets, curriculum summary, AI Podcast &amp; mind maps</div>
+                </span>
+              </span>
+              <span class="settings-hub-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
     <!-- ============ VIEW 2: PRACTICE & EXAMS ============ -->
     <section class="view-section" id="view-practice">
       <div class="page-header">
@@ -4161,7 +5369,6 @@
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <select class="select" id="pracSourceSelect" style="width:auto; min-width:220px;" aria-label="Select source for practice"></select>
-          <button class="btn btn-danger btn-sm delete-active-source-btn" title="Delete selected source">Delete Source</button>
         </div>
       </div>
 
@@ -4184,7 +5391,6 @@
         </div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <select class="select" id="sumSourceSelect" style="width:auto; min-width:220px;" aria-label="Select source for summary"></select>
-          <button class="btn btn-danger btn-sm delete-active-source-btn" title="Delete selected source">Delete Source</button>
           <button class="btn btn-primary" id="printSummaryBtn">Save as PDF</button>
         </div>
       </div>
@@ -4225,6 +5431,10 @@
 
       <div id="performanceContent"></div>
     </section>
+
+        </div>
+      </div>
+    </div>
 
     <!-- ============ VIEW 5: SETTINGS ============ -->
     <section class="view-section" id="view-settings">
@@ -4464,7 +5674,50 @@ drop policy if exists "Users manage own vault" on public.knovia_vault;
 create policy "Users manage own vault"
   on public.knovia_vault for all
   using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);</pre>
+  with check (auth.uid() = user_id);
+
+-- Unique Usernames & Login by Email or Username
+create table if not exists public.knovia_profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  username text not null unique,
+  email text not null,
+  updated_at timestamptz not null default now(),
+  constraint knovia_username_format check (username ~ '^[a-z0-9_.-]{3,24}$')
+);
+
+alter table public.knovia_profiles enable row level security;
+
+drop policy if exists "Users manage own profile" on public.knovia_profiles;
+create policy "Users manage own profile"
+  on public.knovia_profiles for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+create or replace function public.knovia_username_available(p_username text)
+returns boolean
+language sql
+security definer
+set search_path = public
+as $$
+  select not exists (
+    select 1 from public.knovia_profiles
+    where lower(username) = lower(trim(p_username))
+  );
+$$;
+
+create or replace function public.knovia_resolve_login_email(p_identifier text)
+returns text
+language sql
+security definer
+set search_path = public
+as $$
+  select email from public.knovia_profiles
+  where lower(username) = lower(trim(p_identifier))
+  limit 1;
+$$;
+
+grant execute on function public.knovia_username_available(text) to anon, authenticated;
+grant execute on function public.knovia_resolve_login_email(text) to anon, authenticated;</pre>
                 <div style="margin-top:10px;">
                   <button type="button" class="btn btn-outline btn-sm" id="copySupabaseSqlBtn">Copy SQL</button>
                 </div>
@@ -4540,15 +5793,28 @@ create policy "Users manage own vault"
       </div>
 
       <div id="authLoggedInBox" style="display:none; margin-bottom:14px;">
-        <div class="card" style="padding:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <div style="font-size:12px; color:var(--text-muted);" id="authSignedInModeLabel">Signed in as</div>
-            <strong id="authCurrentUsername" style="font-size:15.5px;"></strong>
-            <div id="authSyncMetaText" style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;"></div>
+        <div class="card" style="padding:14px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:12px; color:var(--text-muted);" id="authSignedInModeLabel">Signed in as</div>
+              <strong id="authCurrentUsername" style="font-size:15.5px;"></strong>
+              <div id="authCurrentEmail" style="font-size:12px; color:var(--text-secondary); margin-top:2px; display:none;"></div>
+              <div id="authSyncMetaText" style="font-size:11.5px; color:var(--text-muted); margin-top:2px;"></div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="authSyncNowBtn" style="display:none;">↻ Sync Now</button>
+              <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Sign Out</button>
+            </div>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary btn-sm" id="authSyncNowBtn" style="display:none;">↻ Sync Now</button>
-            <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Sign Out</button>
+
+          <div style="border-top:1px solid var(--border-color); padding-top:12px;">
+            <label class="form-label" for="accountUsernameInput" style="font-size:12.5px; margin-bottom:6px;">Username (Unique)</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="text" class="input" id="accountUsernameInput" placeholder="e.g., ahmed_gamal" dir="ltr" autocomplete="off" style="flex:1;" />
+              <button type="button" class="btn btn-primary btn-sm" id="saveAccountUsernameBtn">Save</button>
+            </div>
+            <div class="form-hint" style="margin-top:5px;">3–24 characters: letters, numbers, _, ., - (unique per user, can be used to sign in).</div>
+            <div id="accountUsernameMsg" style="font-size:12.5px; font-weight:600; margin-top:6px; display:none;"></div>
           </div>
         </div>
       </div>
@@ -4559,14 +5825,26 @@ create policy "Users manage own vault"
           <button type="button" class="tab-btn" id="authTabRegister">Create Account</button>
         </div>
 
+        <div class="form-group" id="authRegUsernameGroup" style="display:none;">
+          <label class="form-label" for="authRegUsernameInput" id="authRegUsernameLabel">Username (Required, Unique)</label>
+          <input type="text" class="input" id="authRegUsernameInput" placeholder="e.g., ahmed_gamal" dir="ltr" autocomplete="username" />
+          <div class="form-hint">Unique username (3–24 chars: letters, numbers, _, ., -).</div>
+        </div>
+
         <div class="form-group">
-          <label class="form-label" for="authUserInput" id="authUserLabel">Username (Unique)</label>
-          <input type="text" class="input" id="authUserInput" placeholder="e.g., ahmed_gamal" autocomplete="username" />
+          <label class="form-label" for="authUserInput" id="authUserLabel">Email or Username</label>
+          <input type="text" class="input" id="authUserInput" placeholder="you@example.com or username" dir="ltr" autocomplete="username" />
         </div>
 
         <div class="form-group">
           <label class="form-label" for="authPassInput">Password</label>
-          <input type="password" class="input" id="authPassInput" placeholder="Enter password (min 6 chars for Cloud)" autocomplete="current-password" />
+          <div class="pass-input-wrap">
+            <input type="password" class="input" id="authPassInput" placeholder="Enter password (min 6 chars for Cloud)" autocomplete="current-password" />
+            <button type="button" class="pass-toggle-btn" id="toggleAuthPassBtn" aria-label="Show password" title="Show password" aria-pressed="false">
+              <svg id="authPassEyeOpen" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="authPassEyeClosed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
         </div>
 
         <div id="authErrorText" style="color:var(--danger); font-size:13px; margin-bottom:10px; display:none;"></div>
@@ -4804,23 +6082,38 @@ create policy "Users manage own vault"
     </div>
   </div>
 
-  <!-- ================= FLOATING AUDIO SUMMARY PLAYER ================= -->
-  <div class="audio-player-bar no-print" id="audioPlayerBar" role="region" aria-label="Audio Summary Player">
+  <!-- ================= FLOATING AI PODCAST MINI-PLAYER ================= -->
+  <div class="audio-player-bar no-print" id="audioPlayerBar" role="region" aria-label="AI Podcast Player">
     <div class="audio-player-top">
-      <div class="audio-player-info">
-        <span class="audio-player-title" id="audioPlayerTitle" dir="auto">Audio Mode</span>
+      <div class="audio-player-info" id="audioPlayerOpenModalArea" style="cursor:pointer;" title="Click to open AI Podcast transcript">
+        <span class="audio-player-title" id="audioPlayerTitle" dir="auto">AI Podcast</span>
         <span class="audio-player-sub" id="audioPlayerSub" dir="auto">Ready</span>
       </div>
       <div class="audio-player-controls">
-        <button type="button" class="icon-btn" id="audioPrevBtn" style="width:32px;height:32px;font-size:13px;" title="Previous segment" aria-label="Previous segment">⏮</button>
+        <button type="button" class="btn btn-outline btn-sm" id="audioOpenStudioBtn" style="padding:4px 10px; font-size:11.5px;">Transcript</button>
+        <button type="button" class="icon-btn" id="audioPrevBtn" style="width:32px;height:32px;font-size:13px;" title="Previous turn" aria-label="Previous turn">⏮</button>
         <button type="button" class="btn btn-primary btn-sm" id="audioPlayPauseBtn">Pause</button>
-        <button type="button" class="icon-btn" id="audioNextBtn" style="width:32px;height:32px;font-size:13px;" title="Next segment" aria-label="Next segment">⏭</button>
+        <button type="button" class="icon-btn" id="audioNextBtn" style="width:32px;height:32px;font-size:13px;" title="Next turn" aria-label="Next turn">⏭</button>
         <button type="button" class="audio-speed-btn" id="audioSpeedBtn" title="Change playback speed">1x</button>
-        <button type="button" class="icon-btn" id="audioStopBtn" style="width:32px;height:32px;font-size:13px;" title="Stop audio" aria-label="Stop audio">✕</button>
+        <button type="button" class="icon-btn" id="audioStopBtn" style="width:32px;height:32px;font-size:13px;" title="Stop podcast" aria-label="Stop podcast">✕</button>
       </div>
     </div>
     <div class="progress-track">
       <div class="progress-fill" id="audioProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: AI PODCAST STUDIO (2 SPEAKERS) ================= -->
+  <div class="modal-backdrop no-print" id="aiPodcastModal" role="dialog" aria-modal="true" aria-labelledby="aiPodcastModalTitle">
+    <div class="modal" style="max-width:740px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="aiPodcastModalTitle">AI Podcast Studio</h2>
+          <div id="aiPodcastModalSub" style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;" dir="auto"></div>
+        </div>
+        <button type="button" class="icon-btn" id="closeAiPodcastBtn" aria-label="Close AI Podcast">✕</button>
+      </div>
+      <div id="aiPodcastModalBody"></div>
     </div>
   </div>
 
@@ -5121,6 +6414,126 @@ create policy "Users manage own vault"
           mmRootStops: [['0%', '#DC2626'], ['52%', '#F97316'], ['100%', '#EAB308']],
           mmBgDark: '#130808',
           mmBgLight: '#FDF6F5'
+        },
+        {
+          id: 'midnight_gold',
+          nameEn: 'Midnight Gold',
+          nameAr: 'ذهب منتصف الليل',
+          grad: 'linear-gradient(115deg, #16151B 0%, #C5A03F 58%, #F3E5AB 100%)',
+          dots: ['#0D0D11', '#C5A03F', '#F3E5AB'],
+          mmRootStops: [['0%', '#A6822A'], ['52%', '#D4AF37'], ['100%', '#F3E5AB']],
+          mmBgDark: '#050507',
+          mmBgLight: '#FAF8F2'
+        },
+        {
+          id: 'abyss_navy',
+          nameEn: 'Abyssal Navy',
+          nameAr: 'كحلي سحيق',
+          grad: 'linear-gradient(115deg, #070E1E 0%, #1E3A8A 54%, #60A5FA 100%)',
+          dots: ['#070E1E', '#1E3A8A', '#60A5FA'],
+          mmRootStops: [['0%', '#1E3A8A'], ['52%', '#2563EB'], ['100%', '#60A5FA']],
+          mmBgDark: '#02050C',
+          mmBgLight: '#F2F5FA'
+        },
+        {
+          id: 'blood_velvet',
+          nameEn: 'Blood Velvet',
+          nameAr: 'مخملي قرمزي داكن',
+          grad: 'linear-gradient(115deg, #13070B 0%, #881337 54%, #FB7185 100%)',
+          dots: ['#13070B', '#881337', '#FB7185'],
+          mmRootStops: [['0%', '#881337'], ['52%', '#BE123C'], ['100%', '#FB7185']],
+          mmBgDark: '#090305',
+          mmBgLight: '#FAF4F5'
+        },
+        {
+          id: 'obsidian_jade',
+          nameEn: 'Obsidian Jade',
+          nameAr: 'يشم بركاني',
+          grad: 'linear-gradient(115deg, #08120E 0%, #047857 54%, #34D399 100%)',
+          dots: ['#08120E', '#047857', '#34D399'],
+          mmRootStops: [['0%', '#065F46'], ['52%', '#059669'], ['100%', '#34D399']],
+          mmBgDark: '#030806',
+          mmBgLight: '#F2F8F5'
+        },
+        {
+          id: 'charcoal_copper',
+          nameEn: 'Charcoal Copper',
+          nameAr: 'نحاسي فحمي',
+          grad: 'linear-gradient(115deg, #121010 0%, #9A4D16 54%, #F0A367 100%)',
+          dots: ['#121010', '#B45309', '#F0A367'],
+          mmRootStops: [['0%', '#92400E'], ['52%', '#C26A27'], ['100%', '#F0B482']],
+          mmBgDark: '#080707',
+          mmBgLight: '#F9F6F3'
+        },
+        {
+          id: 'phantom_plum',
+          nameEn: 'Phantom Plum',
+          nameAr: 'برقوقي داكن',
+          grad: 'linear-gradient(115deg, #100818 0%, #6B21A8 54%, #C084FC 100%)',
+          dots: ['#100818', '#6B21A8', '#C084FC'],
+          mmRootStops: [['0%', '#581C87'], ['52%', '#7E22CE'], ['100%', '#C084FC']],
+          mmBgDark: '#07030B',
+          mmBgLight: '#F8F5FA'
+        },
+        {
+          id: 'stealth_slate',
+          nameEn: 'Stealth Slate',
+          nameAr: 'رمادي شبحي',
+          grad: 'linear-gradient(115deg, #0E1218 0%, #475569 54%, #CBD5E1 100%)',
+          dots: ['#0E1218', '#475569', '#CBD5E1'],
+          mmRootStops: [['0%', '#334155'], ['52%', '#64748B'], ['100%', '#CBD5E1']],
+          mmBgDark: '#06080B',
+          mmBgLight: '#F4F6F8'
+        },
+        {
+          id: 'carbon_teal',
+          nameEn: 'Carbon Teal',
+          nameAr: 'كربوني بترولي',
+          grad: 'linear-gradient(115deg, #0A1214 0%, #0F766E 54%, #2DD4BF 100%)',
+          dots: ['#0A1214', '#0F766E', '#2DD4BF'],
+          mmRootStops: [['0%', '#115E59'], ['52%', '#0D9488'], ['100%', '#2DD4BF']],
+          mmBgDark: '#040809',
+          mmBgLight: '#F2F8F8'
+        },
+        {
+          id: 'espresso_noir',
+          nameEn: 'Espresso Noir',
+          nameAr: 'إسبريسو داكن',
+          grad: 'linear-gradient(115deg, #110C09 0%, #78350F 54%, #D4A373 100%)',
+          dots: ['#110C09', '#78350F', '#D4A373'],
+          mmRootStops: [['0%', '#5C280B'], ['52%', '#A16234'], ['100%', '#D4A373']],
+          mmBgDark: '#070504',
+          mmBgLight: '#F9F6F2'
+        },
+        {
+          id: 'eclipse_violet',
+          nameEn: 'Eclipse Violet',
+          nameAr: 'كسوف بنفسجي',
+          grad: 'linear-gradient(115deg, #0B0814 0%, #4C1D95 54%, #818CF8 100%)',
+          dots: ['#0B0814', '#4C1D95', '#818CF8'],
+          mmRootStops: [['0%', '#4C1D95'], ['52%', '#6D28D9'], ['100%', '#818CF8']],
+          mmBgDark: '#040308',
+          mmBgLight: '#F5F4FB'
+        },
+        {
+          id: 'matrix_noir',
+          nameEn: 'Matrix Noir',
+          nameAr: 'ماتريكس ليلي',
+          grad: 'linear-gradient(115deg, #071009 0%, #15803D 54%, #4ADE80 100%)',
+          dots: ['#071009', '#15803D', '#4ADE80'],
+          mmRootStops: [['0%', '#166534'], ['52%', '#16A34A'], ['100%', '#4ADE80']],
+          mmBgDark: '#020603',
+          mmBgLight: '#F3FAF4'
+        },
+        {
+          id: 'onyx_silver',
+          nameEn: 'Onyx Silver',
+          nameAr: 'أونيكس فضي (OLED)',
+          grad: 'linear-gradient(115deg, #020203 0%, #3F3F46 54%, #D4D4D8 100%)',
+          dots: ['#020203', '#3F3F46', '#D4D4D8'],
+          mmRootStops: [['0%', '#18181B'], ['52%', '#52525B'], ['100%', '#D4D4D8']],
+          mmBgDark: '#020203',
+          mmBgLight: '#F6F6F7'
         }
       ];
 
@@ -5128,6 +6541,7 @@ create policy "Users manage own vault"
         en: {
           home: 'Home',
           backBtn: '← Back',
+          getStarted: 'Get Started',
           mySubjects: 'My Subjects',
           viewAllSubjects: 'View All Subjects →',
           yourSubjects: 'Your Subjects',
@@ -5240,6 +6654,7 @@ create policy "Users manage own vault"
         ar: {
           home: 'الرئيسية',
           backBtn: '→ رجوع',
+          getStarted: 'ابدأ الآن',
           mySubjects: 'المواد الدراسية',
           viewAllSubjects: 'عرض كل المواد ←',
           yourSubjects: 'موادك الدراسية',
@@ -5443,9 +6858,8 @@ create policy "Users manage own vault"
 
         // Active Subject Bar & Subnav
         setTxt('.subject-badge-pill', t('activeSubject'));
-        setTxt('#deleteActiveSubjectBtn', t('deleteSubject'));
+        setTxt('#openSubjectPerfBtn', t('performance'));
         setTxt('#backToSubjectsBtn', t('backToSubjects'));
-        document.querySelectorAll('.delete-active-source-btn').forEach((b) => { b.textContent = t('deleteSource'); });
 
         const setBtnWithImg = (sel, label) => {
           const btn = document.querySelector(sel);
@@ -6165,16 +7579,151 @@ create policy "Users manage own vault"
         }
       }
 
-      async function cloudSignUp(email, password) {
-        const data = await supabaseAuthRequest('/auth/v1/signup', { email, password });
+      function normalizeUsername(raw) {
+        return String(raw || '').trim().replace(/^@+/, '').toLowerCase();
+      }
+
+      function validateUsernameFormat(raw) {
+        const u = normalizeUsername(raw);
+        if (!u) return { ok: false, username: '', error: 'Username is required.' };
+        if (u.length < 3 || u.length > 24) return { ok: false, username: u, error: 'Username must be between 3 and 24 characters.' };
+        if (!/^[a-z0-9_.-]+$/.test(u)) return { ok: false, username: u, error: 'Username can only contain English letters, numbers, _, ., and -.' };
+        return { ok: true, username: u, error: '' };
+      }
+
+      async function cloudCheckUsernameAvailable(username) {
+        const { url, anonKey, configured } = getCloudConfig();
+        if (!configured) return { available: true, missingSql: false };
+        const res = await fetch(`${url}/rest/v1/rpc/knovia_username_available`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': anonKey },
+          body: JSON.stringify({ p_username: username })
+        });
+        if (!res.ok) {
+          const txt = await res.text().catch(() => '');
+          if (res.status === 404 || /Could not find the function|knovia_username_available/i.test(txt)) {
+            return { available: true, missingSql: true };
+          }
+          throw new Error(`Could not verify username (${res.status}).`);
+        }
+        const available = await res.json();
+        return { available: available === true, missingSql: false };
+      }
+
+      async function cloudResolveLoginEmail(username) {
+        const { url, anonKey, configured } = getCloudConfig();
+        if (!configured) throw new Error('Cloud Sync is not configured.');
+        const res = await fetch(`${url}/rest/v1/rpc/knovia_resolve_login_email`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': anonKey },
+          body: JSON.stringify({ p_identifier: username })
+        });
+        if (!res.ok) {
+          const txt = await res.text().catch(() => '');
+          if (res.status === 404 || /Could not find the function|knovia_resolve_login_email/i.test(txt)) {
+            throw new Error('Username sign-in requires running the updated SQL in Settings → Cloud Sync (or sign in using your Email).');
+          }
+          throw new Error(`Could not look up username (${res.status}).`);
+        }
+        const resolvedEmail = await res.json();
+        if (!resolvedEmail || typeof resolvedEmail !== 'string') {
+          throw new Error('No account found with this username.');
+        }
+        return resolvedEmail;
+      }
+
+      async function cloudFetchUsernameProfile(userId, token) {
+        const { url, anonKey, configured } = getCloudConfig();
+        if (!configured || !userId || !token) return null;
+        try {
+          const res = await fetch(`${url}/rest/v1/knovia_profiles?user_id=eq.${encodeURIComponent(userId)}&select=username`, {
+            headers: { 'apikey': anonKey, 'Authorization': `Bearer ${token}` }
+          });
+          if (!res.ok) return null;
+          const rows = await res.json();
+          return rows?.[0]?.username || null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      async function cloudSaveUsernameProfile(userId, username, email, token) {
+        const { url, anonKey, configured } = getCloudConfig();
+        if (!configured || !userId || !token) return { savedToTable: false };
+
+        const res = await fetch(`${url}/rest/v1/knovia_profiles`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': anonKey,
+            'Authorization': `Bearer ${token}`,
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({
+            user_id: userId,
+            username,
+            email,
+            updated_at: new Date().toISOString()
+          })
+        });
+
+        let savedToTable = true;
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          if (res.status === 409 || /23505|duplicate key|unique/i.test(errTxt)) {
+            throw new Error('This username is already taken. Please choose another unique username.');
+          }
+          if (res.status === 404 || /relation.*knovia_profiles.*does not exist/i.test(errTxt)) {
+            savedToTable = false;
+          } else {
+            throw new Error(`Could not save username (${res.status}): ${errTxt.slice(0, 120)}`);
+          }
+        }
+
+        // Also mirror username inside Supabase Auth user_metadata
+        try {
+          await fetch(`${url}/auth/v1/user`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': anonKey,
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ data: { username } })
+          });
+        } catch (_) {}
+
+        return { savedToTable };
+      }
+
+      async function cloudSignUp(email, password, rawUsername) {
+        const check = validateUsernameFormat(rawUsername);
+        if (!check.ok) throw new Error(check.error);
+        const username = check.username;
+
+        const avail = await cloudCheckUsernameAvailable(username);
+        if (!avail.available) {
+          throw new Error('This username is already taken. Please choose another unique username.');
+        }
+
+        const data = await supabaseAuthRequest('/auth/v1/signup', {
+          email,
+          password,
+          data: { username }
+        });
         if (!data.access_token) {
           throw new Error('Account created! Please check your email to confirm (or disable "Confirm email" in Supabase Auth settings for instant login).');
         }
+
+        const userId = data.user?.id;
+        const finalEmail = data.user?.email || email;
+        await cloudSaveUsernameProfile(userId, username, finalEmail, data.access_token);
+
         const userObj = {
           isCloud: true,
-          userId: data.user?.id,
-          username: data.user?.email || email,
-          email: data.user?.email || email,
+          userId,
+          username,
+          email: finalEmail,
           accessToken: data.access_token,
           refreshToken: data.refresh_token,
           expiresAt: Math.floor(Date.now() / 1000) + (Number(data.expires_in) || 3600)
@@ -6184,13 +7733,27 @@ create policy "Users manage own vault"
         return userObj;
       }
 
-      async function cloudSignIn(email, password) {
-        const data = await supabaseAuthRequest('/auth/v1/token?grant_type=password', { email, password });
+      async function cloudSignIn(identifier, password) {
+        const rawIdent = String(identifier || '').trim();
+        let emailToUse = rawIdent;
+        if (!rawIdent.includes('@')) {
+          const check = validateUsernameFormat(rawIdent);
+          if (!check.ok) throw new Error('Enter a valid Email address or Username.');
+          emailToUse = await cloudResolveLoginEmail(check.username);
+        }
+
+        const data = await supabaseAuthRequest('/auth/v1/token?grant_type=password', { email: emailToUse, password });
+        const userId = data.user?.id;
+        const finalEmail = data.user?.email || emailToUse;
+        const profileUsername = await cloudFetchUsernameProfile(userId, data.access_token);
+        const metaUsername = data.user?.user_metadata?.username || '';
+        const resolvedUsername = normalizeUsername(profileUsername || metaUsername) || finalEmail;
+
         const userObj = {
           isCloud: true,
-          userId: data.user?.id,
-          username: data.user?.email || email,
-          email: data.user?.email || email,
+          userId,
+          username: resolvedUsername,
+          email: finalEmail,
           accessToken: data.access_token,
           refreshToken: data.refresh_token,
           expiresAt: Math.floor(Date.now() / 1000) + (Number(data.expires_in) || 3600)
@@ -6198,6 +7761,34 @@ create policy "Users manage own vault"
         State.currentUser = userObj;
         saveCloudSession(userObj);
         return userObj;
+      }
+
+      async function updateLocalUsername(oldUsername, newUsername) {
+        const existing = await dbGetOne('users', newUsername);
+        if (existing) {
+          throw new Error('This username is already taken. Choose another unique username.');
+        }
+        const oldRec = await dbGetOne('users', oldUsername);
+        if (!oldRec) throw new Error('Current local profile not found.');
+
+        await dbPut('users', { ...oldRec, username: newUsername, updatedAt: new Date().toISOString() });
+        await dbDelete('users', oldUsername);
+
+        const stores = ['subjects', 'sources', 'sessions', 'attempts', 'chats'];
+        for (const st of stores) {
+          const all = await dbGetAll(st);
+          for (const item of all.filter((x) => (x.ownerId || 'guest') === oldUsername)) {
+            if (st === 'chats') {
+              await dbDelete('chats', item.id);
+              await dbPut('chats', { ...item, id: `${newUsername}__${item.sourceId}`, ownerId: newUsername });
+            } else {
+              await dbPut(st, { ...item, ownerId: newUsername });
+            }
+          }
+        }
+        State.currentUser = { username: newUsername };
+        try { localStorage.setItem(ACTIVE_USER_KEY, newUsername); } catch (_) {}
+        await reloadUserDataFromDB();
       }
 
       async function testCloudConnection() {
@@ -6447,7 +8038,15 @@ create policy "Users manage own vault"
 
       function updateAccountPill() {
         const lbl = document.getElementById('accountBtnLabel');
-        if (lbl) lbl.textContent = State.currentUser ? State.currentUser.username : t('guest');
+        if (lbl) {
+          if (!State.currentUser) {
+            lbl.textContent = t('guest');
+          } else {
+            const u = State.currentUser.username || State.currentUser.email || '';
+            lbl.textContent = u && !u.includes('@') ? `@${u}` : u;
+          }
+        }
+        if (typeof updateHomePrimaryCta === 'function') updateHomePrimaryCta();
       }
 
       async function reloadUserDataFromDB() {
@@ -7947,7 +9546,11 @@ Return strictly this JSON schema:
       function updateHomePrimaryCta() {
         const ctaBtn = document.getElementById('homePrimaryCtaBtn');
         if (!ctaBtn) return;
-        ctaBtn.textContent = State.subjects.length > 0 ? t('mySubjects') : t('addSubjectBtn');
+        if (!State.currentUser) {
+          ctaBtn.textContent = t('getStarted');
+        } else {
+          ctaBtn.textContent = State.subjects.length > 0 ? t('mySubjects') : t('addSubjectBtn');
+        }
       }
 
       function renderLandingHome() {
@@ -11348,6 +12951,11 @@ Return strictly this JSON schema:
           return;
         }
         if (State.currentView === 'performance' && State.perfSubjectId) {
+          if (State.perfOpenedFromWorkspace && State.selectedSubjectId === State.perfSubjectId && getActiveSubject()) {
+            State.perfOpenedFromWorkspace = false;
+            switchView('home', { fromBack: true });
+            return;
+          }
           State.perfSubjectId = null;
           State.perfFilterSourceId = 'all';
           populateSourceSelects();
@@ -11368,8 +12976,8 @@ Return strictly this JSON schema:
           renderPractice();
           return;
         }
-        if (SUBJECT_SCOPED_VIEWS.includes(State.currentView) && State.currentView !== 'subject-hub') {
-          switchView('subject-hub', { fromBack: true });
+        if (SUBJECT_SCOPED_VIEWS.includes(State.currentView)) {
+          switchView('subjects', { fromBack: true });
           return;
         }
         if (State.currentView === 'subject-hub') {
@@ -11652,22 +13260,26 @@ Return strictly this JSON schema:
         document.getElementById('brandHome').addEventListener('click', () => switchView('landing'));
         document.getElementById('globalBackBtn').addEventListener('click', goBack);
         document.getElementById('homePrimaryCtaBtn')?.addEventListener('click', () => {
-          if (State.subjects.length > 0) switchView('subjects');
-          else openAddSubjectModal();
+          if (!State.currentUser) {
+            openAuthModal();
+          } else if (State.subjects.length > 0) {
+            switchView('subjects');
+          } else {
+            openAddSubjectModal();
+          }
         });
         document.getElementById('homeGoSubjectsBtn')?.addEventListener('click', () => switchView('subjects'));
         document.getElementById('homeViewAllSubjectsBtn')?.addEventListener('click', () => switchView('subjects'));
         document.getElementById('homeAddSubjectBtn')?.addEventListener('click', openAddSubjectModal);
         document.getElementById('backToSubjectsBtn').addEventListener('click', () => switchView('subjects'));
-        document.getElementById('deleteActiveSubjectBtn').addEventListener('click', () => {
+        document.getElementById('openSubjectPerfBtn')?.addEventListener('click', () => {
           const sub = getActiveSubject();
-          if (sub) promptDeleteSubject(sub);
-        });
-        document.querySelectorAll('.delete-active-source-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const src = getSubjectSources().find((s) => s.id === State.selectedSourceId);
-            if (src) promptDeleteSource(src);
-          });
+          if (!sub) return;
+          State.perfSubjectId = sub.id;
+          State.perfFilterSourceId = 'all';
+          State.activePerfTab = 'overview';
+          State.perfOpenedFromWorkspace = true;
+          switchView('performance');
         });
         document.getElementById('closeConfirmDeleteBtn').addEventListener('click', closeDeleteModal);
         document.getElementById('cancelConfirmDeleteBtn').addEventListener('click', closeDeleteModal);
@@ -12177,31 +13789,78 @@ Return strictly this JSON schema:
 
         // Auth Modal controls (Cloud Account if configured, else Local Profile)
         let authMode = 'login';
-        const openAuthModal = () => {
+        const syncAuthFormFields = () => {
           const cloudReady = getCloudConfig().configured;
-          document.getElementById('authErrorText').style.display = 'none';
-          document.getElementById('authUserInput').value = '';
-          document.getElementById('authPassInput').value = '';
-
           const infoBox = document.getElementById('authModeInfoText');
           const userLbl = document.getElementById('authUserLabel');
           const userInp = document.getElementById('authUserInput');
+          const regUnameGrp = document.getElementById('authRegUsernameGroup');
+
           if (cloudReady) {
-            infoBox.innerHTML = '<strong>Cloud Sync Enabled:</strong> Sign in with your <strong>Email &amp; Password</strong> to access your subjects, sources, and progress from any device automatically.';
-            userLbl.textContent = 'Email Address';
-            userInp.type = 'email';
-            userInp.placeholder = 'you@example.com';
+            if (authMode === 'register') {
+              infoBox.innerHTML = '<strong>Cloud Sync Enabled:</strong> Choose a <strong>unique Username</strong> along with your Email &amp; Password.';
+              if (regUnameGrp) regUnameGrp.style.display = 'block';
+              userLbl.textContent = 'Email Address';
+              userInp.type = 'email';
+              userInp.placeholder = 'you@example.com';
+            } else {
+              infoBox.innerHTML = '<strong>Cloud Sync Enabled:</strong> Sign in with your <strong>Email or Username</strong> &amp; Password to sync across devices.';
+              if (regUnameGrp) regUnameGrp.style.display = 'none';
+              userLbl.textContent = 'Email or Username';
+              userInp.type = 'text';
+              userInp.placeholder = 'you@example.com or username';
+            }
           } else {
             infoBox.innerHTML = 'Running in <strong>Local Browser Mode</strong>. To sync your account across phone &amp; PC, click <strong>Cloud Sync Settings</strong> below.';
-            userLbl.textContent = 'Username (Local)';
+            if (regUnameGrp) regUnameGrp.style.display = 'none';
+            userLbl.textContent = 'Username (Unique, Local)';
             userInp.type = 'text';
             userInp.placeholder = 'e.g., ahmed_gamal';
           }
+          document.getElementById('submitAuthBtn').textContent = authMode === 'register' ? 'Create Account' : 'Sign In';
+        };
+
+        const openAuthModal = () => {
+          document.getElementById('authErrorText').style.display = 'none';
+          document.getElementById('authUserInput').value = '';
+          const regUnameInp = document.getElementById('authRegUsernameInput');
+          if (regUnameInp) regUnameInp.value = '';
+          const authPassEl = document.getElementById('authPassInput');
+          authPassEl.value = '';
+          authPassEl.type = 'password';
+          const eyeOpen = document.getElementById('authPassEyeOpen');
+          const eyeClosed = document.getElementById('authPassEyeClosed');
+          const toggleBtn = document.getElementById('toggleAuthPassBtn');
+          if (eyeOpen) eyeOpen.style.display = 'block';
+          if (eyeClosed) eyeClosed.style.display = 'none';
+          if (toggleBtn) {
+            toggleBtn.setAttribute('aria-pressed', 'false');
+            toggleBtn.setAttribute('aria-label', 'Show password');
+            toggleBtn.title = 'Show password';
+          }
+
+          syncAuthFormFields();
 
           const loggedIn = !!State.currentUser;
           document.getElementById('authLoggedInBox').style.display = loggedIn ? 'block' : 'none';
           if (loggedIn) {
-            document.getElementById('authCurrentUsername').textContent = State.currentUser.username;
+            const rawU = State.currentUser.username || '';
+            const hasDedicatedUsername = rawU && !rawU.includes('@');
+            document.getElementById('authCurrentUsername').textContent = hasDedicatedUsername ? `@${rawU}` : rawU;
+            const emailEl = document.getElementById('authCurrentEmail');
+            if (emailEl) {
+              if (State.currentUser.isCloud && State.currentUser.email) {
+                emailEl.textContent = State.currentUser.email;
+                emailEl.style.display = 'block';
+              } else {
+                emailEl.style.display = 'none';
+              }
+            }
+            const acctUnameInp = document.getElementById('accountUsernameInput');
+            if (acctUnameInp) acctUnameInp.value = hasDedicatedUsername ? rawU : '';
+            const acctUnameMsg = document.getElementById('accountUsernameMsg');
+            if (acctUnameMsg) acctUnameMsg.style.display = 'none';
+
             document.getElementById('authSignedInModeLabel').textContent = State.currentUser.isCloud ? 'Signed in to Cloud Account' : 'Signed in locally as';
             document.getElementById('authSyncNowBtn').style.display = State.currentUser.isCloud ? 'inline-flex' : 'none';
             document.getElementById('authSyncMetaText').textContent = State.currentUser.isCloud
@@ -12214,6 +13873,24 @@ Return strictly this JSON schema:
 
         document.getElementById('accountBtn').addEventListener('click', () => { closeTopMenu(); openAuthModal(); });
         document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+        document.getElementById('toggleAuthPassBtn')?.addEventListener('click', () => {
+          const inp = document.getElementById('authPassInput');
+          const eyeOpen = document.getElementById('authPassEyeOpen');
+          const eyeClosed = document.getElementById('authPassEyeClosed');
+          const btn = document.getElementById('toggleAuthPassBtn');
+          if (!inp) return;
+          const showing = inp.type === 'text';
+          inp.type = showing ? 'password' : 'text';
+          if (eyeOpen) eyeOpen.style.display = showing ? 'block' : 'none';
+          if (eyeClosed) eyeClosed.style.display = showing ? 'none' : 'block';
+          if (btn) {
+            const lbl = showing ? 'Show password' : 'Hide password';
+            btn.setAttribute('aria-pressed', showing ? 'false' : 'true');
+            btn.setAttribute('aria-label', lbl);
+            btn.title = lbl;
+          }
+          inp.focus();
+        });
         document.getElementById('cancelAuthBtn').addEventListener('click', closeAuthModal);
         document.getElementById('openCloudSetupFromAuthBtn').addEventListener('click', () => {
           closeAuthModal();
@@ -12225,23 +13902,77 @@ Return strictly this JSON schema:
           openAuthModal();
         });
 
+        document.getElementById('saveAccountUsernameBtn')?.addEventListener('click', async () => {
+          if (!State.currentUser) return;
+          const inp = document.getElementById('accountUsernameInput');
+          const msgEl = document.getElementById('accountUsernameMsg');
+          const btn = document.getElementById('saveAccountUsernameBtn');
+          const check = validateUsernameFormat(inp?.value || '');
+          msgEl.style.display = 'block';
+          if (!check.ok) {
+            msgEl.style.color = 'var(--danger)';
+            msgEl.textContent = check.error;
+            return;
+          }
+          const newU = check.username;
+          if (normalizeUsername(State.currentUser.username) === newU) {
+            msgEl.style.color = 'var(--text-secondary)';
+            msgEl.textContent = 'This is already your current username.';
+            return;
+          }
+
+          btn.disabled = true;
+          btn.textContent = 'Saving...';
+          try {
+            if (isCloudSignedIn()) {
+              const avail = await cloudCheckUsernameAvailable(newU);
+              if (!avail.available) {
+                throw new Error('This username is already taken. Choose another unique username.');
+              }
+              const token = await ensureFreshCloudToken();
+              const res = await cloudSaveUsernameProfile(State.currentUser.userId, newU, State.currentUser.email, token);
+              State.currentUser.username = newU;
+              saveCloudSession(State.currentUser);
+              updateAccountPill();
+              document.getElementById('authCurrentUsername').textContent = `@${newU}`;
+              msgEl.style.color = res.savedToTable ? 'var(--success)' : 'var(--warning)';
+              msgEl.textContent = res.savedToTable
+                ? `Username updated to @${newU}!`
+                : `Saved as @${newU} (run updated SQL in Settings → Cloud Sync to enable username login).`;
+            } else {
+              await updateLocalUsername(State.currentUser.username, newU);
+              document.getElementById('authCurrentUsername').textContent = `@${newU}`;
+              msgEl.style.color = 'var(--success)';
+              msgEl.textContent = `Username updated to @${newU}!`;
+            }
+            showToast(`Username saved: @${newU}`);
+          } catch (err) {
+            msgEl.style.color = 'var(--danger)';
+            msgEl.textContent = err.message;
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Save';
+          }
+        });
+
         document.getElementById('authTabLogin').addEventListener('click', () => {
           authMode = 'login';
           document.getElementById('authTabLogin').classList.add('active');
           document.getElementById('authTabRegister').classList.remove('active');
-          document.getElementById('submitAuthBtn').textContent = 'Sign In';
           document.getElementById('authErrorText').style.display = 'none';
+          syncAuthFormFields();
         });
         document.getElementById('authTabRegister').addEventListener('click', () => {
           authMode = 'register';
           document.getElementById('authTabRegister').classList.add('active');
           document.getElementById('authTabLogin').classList.remove('active');
-          document.getElementById('submitAuthBtn').textContent = 'Create Account';
           document.getElementById('authErrorText').style.display = 'none';
+          syncAuthFormFields();
         });
 
         document.getElementById('submitAuthBtn').addEventListener('click', async () => {
           const ident = document.getElementById('authUserInput').value.trim();
+          const regUsername = (document.getElementById('authRegUsernameInput')?.value || '').trim();
           const pass = document.getElementById('authPassInput').value;
           const errEl = document.getElementById('authErrorText');
           const submitBtn = document.getElementById('submitAuthBtn');
@@ -12249,10 +13980,25 @@ Return strictly this JSON schema:
 
           const cloudReady = getCloudConfig().configured;
           if (cloudReady) {
-            if (!ident || !ident.includes('@')) {
-              errEl.textContent = 'Please enter a valid email address.';
-              errEl.style.display = 'block';
-              return;
+            if (authMode === 'register') {
+              const uCheck = validateUsernameFormat(regUsername);
+              if (!uCheck.ok) {
+                errEl.textContent = uCheck.error;
+                errEl.style.display = 'block';
+                document.getElementById('authRegUsernameInput')?.focus();
+                return;
+              }
+              if (!ident || !ident.includes('@')) {
+                errEl.textContent = 'Please enter a valid email address.';
+                errEl.style.display = 'block';
+                return;
+              }
+            } else {
+              if (!ident) {
+                errEl.textContent = 'Please enter your Email or Username.';
+                errEl.style.display = 'block';
+                return;
+              }
             }
             if (!pass || pass.length < 6) {
               errEl.textContent = 'Password must be at least 6 characters.';
@@ -12263,15 +14009,16 @@ Return strictly this JSON schema:
             submitBtn.textContent = authMode === 'register' ? 'Creating Cloud Account...' : 'Signing In & Syncing...';
             try {
               if (authMode === 'register') {
-                await cloudSignUp(ident, pass);
+                const userObj = await cloudSignUp(ident, pass, regUsername);
                 await pullCloudVault(true);
                 closeAuthModal();
-                showToast(`Cloud Account created & synced (${ident})!`);
+                showToast(`Cloud Account created & synced (@${userObj.username})!`);
               } else {
-                await cloudSignIn(ident, pass);
+                const userObj = await cloudSignIn(ident, pass);
                 await pullCloudVault(false);
                 closeAuthModal();
-                showToast(`Welcome back! Cloud data loaded for ${ident}.`);
+                const display = userObj.username && !userObj.username.includes('@') ? `@${userObj.username}` : userObj.email;
+                showToast(`Welcome back, ${display}!`);
               }
               switchView('subjects');
             } catch (err) {
@@ -13834,64 +15581,353 @@ Return strictly this JSON schema:
         });
       }
 
-      (function wireSubjectHubLayout() {
+      (function wireSubjectWorkspace() {
+        const WS_STORAGE_KEY = 'knovia_ws_layout_v1';
+        const WS = {
+          rightSection: null, // null (launcher) | 'practice' | 'summaries' | 'performance'
+          expandedPane: null, // null | 'left' | 'center' | 'right'
+          leftPct: 24,
+          rightPct: 32,
+          inWorkspacePerf: false
+        };
+
+        try {
+          const saved = JSON.parse(localStorage.getItem(WS_STORAGE_KEY) || 'null');
+          if (saved && typeof saved.leftPct === 'number' && typeof saved.rightPct === 'number') {
+            WS.leftPct = Math.max(16, Math.min(45, saved.leftPct));
+            WS.rightPct = Math.max(18, Math.min(50, saved.rightPct));
+          }
+        } catch (_) {}
+
+        function saveWorkspaceWidths() {
+          try {
+            localStorage.setItem(WS_STORAGE_KEY, JSON.stringify({ leftPct: WS.leftPct, rightPct: WS.rightPct }));
+          } catch (_) {}
+        }
+
+        function applyWorkspaceWidths() {
+          const grid = document.getElementById('subjectWorkspaceGrid');
+          if (!grid) return;
+          const centerPct = Math.max(20, 100 - WS.leftPct - WS.rightPct);
+          grid.style.setProperty('--ws-left', `${WS.leftPct.toFixed(2)}%`);
+          grid.style.setProperty('--ws-center', `${centerPct.toFixed(2)}%`);
+          grid.style.setProperty('--ws-right', `${WS.rightPct.toFixed(2)}%`);
+        }
+
+        function applyWorkspaceExpandState() {
+          const grid = document.getElementById('subjectWorkspaceGrid');
+          if (!grid) return;
+          grid.classList.toggle('ws-expanded-left', WS.expandedPane === 'left');
+          grid.classList.toggle('ws-expanded-center', WS.expandedPane === 'center');
+          grid.classList.toggle('ws-expanded-right', WS.expandedPane === 'right');
+
+          const isAr = State.settings.uiLang === 'ar';
+          const labels = {
+            left: WS.expandedPane === 'left' ? (isAr ? '⤡ تصغير' : '⤡ Restore') : (isAr ? '⤢ توسيع' : '⤢ Expand'),
+            center: WS.expandedPane === 'center' ? (isAr ? '⤡ تصغير' : '⤡ Restore') : (isAr ? '⤢ توسيع' : '⤢ Expand'),
+            right: WS.expandedPane === 'right' ? (isAr ? '⤡ تصغير' : '⤡ Restore') : (isAr ? '⤢ توسيع' : '⤢ Expand')
+          };
+          const bL = document.getElementById('wsExpandLeftBtn');
+          const bC = document.getElementById('wsExpandCenterBtn');
+          const bR = document.getElementById('wsExpandRightBtn');
+          if (bL) bL.textContent = labels.left;
+          if (bC) bC.textContent = labels.center;
+          if (bR) bR.textContent = labels.right;
+        }
+
+        function syncWorkspaceLang() {
+          const isAr = State.settings.uiLang === 'ar';
+          const setT = (id, val) => { const n = document.getElementById(id); if (n) n.textContent = val; };
+          setT('wsTitleLeft', t('sources'));
+          setT('wsTitleCenter', t('explanation'));
+          const rightTitleMap = {
+            practice: t('practiceExams'),
+            summaries: t('summaries'),
+            performance: t('performance')
+          };
+          setT('wsTitleRight', (WS.rightSection && rightTitleMap[WS.rightSection]) || (isAr ? 'باقي الأقسام' : 'Other Sections'));
+          setT('wsPillLauncher', isAr ? '⊞ الأقسام' : '⊞ Sections');
+          setT('wsPillPractice', t('practiceExams'));
+          setT('wsPillSummaries', t('summaries'));
+          setT('wsPillPerformance', t('performance'));
+          setT('wsLauncherHint', isAr ? 'اختر أي قسم ليفتح هنا في الجزء اليمين:' : 'Choose a section to open here:');
+          setT('wsLaunchPracTitle', t('practiceExams'));
+          setT('wsLaunchPracDesc', isAr ? 'تدريبات، امتحانات شاملة، بنك الأخطاء، وفلاش كاردز' : 'Quizzes, comprehensive exams, mistake bank & flashcards');
+          setT('wsLaunchSumTitle', t('summaries'));
+          setT('wsLaunchSumDesc', isAr ? 'ملخصات A4، ملخص المنهج، AI Podcast، وخرائط ذهنية' : 'A4 study sheets, curriculum summary, AI Podcast & mind maps');
+          setT('wsLaunchPerfTitle', t('performance'));
+          setT('wsLaunchPerfDesc', isAr ? 'الدرجات، تحليل التقدم، وسجل جلسات المذاكرة' : 'Scores, progress analytics & study sessions');
+          document.querySelectorAll('#wsRightLauncher .settings-hub-arrow').forEach((a) => {
+            a.textContent = isAr ? '‹' : '›';
+          });
+          applyWorkspaceExpandState();
+        }
+
+        function renderWorkspaceRightPane() {
+          const launcher = document.getElementById('wsRightLauncher');
+          const vPrac = document.getElementById('view-practice');
+          const vSum = document.getElementById('view-summaries');
+          const vPerf = document.getElementById('view-performance');
+
+          if (launcher) launcher.classList.toggle('visible', !WS.rightSection);
+          if (vPrac) vPrac.classList.toggle('active', WS.rightSection === 'practice');
+          if (vSum) vSum.classList.toggle('active', WS.rightSection === 'summaries');
+          if (vPerf) vPerf.classList.toggle('active', WS.rightSection === 'performance');
+
+          document.querySelectorAll('.ws-right-pill').forEach((pill) => {
+            const key = pill.dataset.wsRight;
+            const isAct = (!WS.rightSection && key === 'launcher') || (WS.rightSection === key);
+            pill.classList.toggle('active', isAct);
+          });
+
+          if (WS.rightSection === 'practice') {
+            renderPractice();
+          } else if (WS.rightSection === 'summaries') {
+            renderSummaries();
+          } else if (WS.rightSection === 'performance') {
+            State.perfSubjectId = State.selectedSubjectId;
+            State.perfFilterSourceId = 'all';
+            renderPerformance();
+          }
+          syncWorkspaceLang();
+        }
+
+        function activateSubjectWorkspace(requestedView) {
+          const activeSub = getActiveSubject();
+          if (!activeSub) {
+            document.body.classList.remove('subject-workspace-active');
+            return;
+          }
+          document.body.classList.add('subject-workspace-active');
+          document.body.classList.remove('outside-subject');
+
+          // Always keep subject context bar visible inside workspace
+          const ctxBar = document.getElementById('subjectContextBar');
+          if (ctxBar) ctxBar.style.display = 'flex';
+          const ctxName = document.getElementById('subjectContextName');
+          if (ctxName) ctxName.textContent = activeSub.name;
+
+          // Hide non-workspace views
+          ['view-landing', 'view-subjects', 'view-subject-hub', 'view-settings'].forEach((id) => {
+            document.getElementById(id)?.classList.remove('active');
+          });
+
+          // Show Left (Sources) & Center (Explanation) simultaneously
+          document.getElementById('view-home')?.classList.add('active');
+          document.getElementById('view-explanation')?.classList.add('active');
+
+          if (requestedView === 'practice' || requestedView === 'summaries') {
+            WS.rightSection = requestedView;
+          } else if (requestedView === 'performance' && WS.inWorkspacePerf) {
+            WS.rightSection = 'performance';
+          }
+
+          populateSourceSelects();
+          updateGlobalProgressUI();
+          applyWorkspaceWidths();
+          renderHome();
+          renderExplanation();
+          renderWorkspaceRightPane();
+        }
+
         const origSwitchView = switchView;
-        switchView = function (viewName, opts) {
-          origSwitchView.apply(this, arguments);
-          if (State.currentView === 'subject-hub') {
-            renderSubjectHub();
+        switchView = function (viewName, opts = {}) {
+          // Redirect subject-hub directly into the 3-column workspace
+          if (viewName === 'subject-hub') {
+            WS.inWorkspacePerf = false;
+            WS.expandedPane = null;
+            viewName = 'home';
           }
-          const backSubBtn = document.getElementById('backToSubjectHubBtn');
-          if (backSubBtn) {
-            const isSubPage = SUBJECT_SCOPED_VIEWS.includes(State.currentView) && State.currentView !== 'subject-hub';
-            backSubBtn.style.display = isSubPage ? 'inline-flex' : 'none';
-            backSubBtn.textContent = State.settings.uiLang === 'ar' ? '→ رجوع لقائمة المادة' : '← Back to Subject';
+
+          const isWorkspaceView = ['home', 'explanation', 'practice', 'summaries'].includes(viewName)
+            || (viewName === 'performance' && opts.inWorkspace === true && !!getActiveSubject());
+
+          if (isWorkspaceView && getActiveSubject()) {
+            WS.inWorkspacePerf = (viewName === 'performance' && opts.inWorkspace === true);
+            origSwitchView.call(this, viewName, opts);
+            activateSubjectWorkspace(viewName);
+            return;
           }
+
+          // Leaving subject workspace (landing, subjects, settings, or standalone performance)
+          WS.inWorkspacePerf = false;
+          WS.expandedPane = null;
+          document.body.classList.remove('subject-workspace-active');
+          applyWorkspaceExpandState();
+          origSwitchView.call(this, viewName, opts);
         };
 
         const origApplyLang = applyUILanguage;
         applyUILanguage = function (lang) {
           origApplyLang.apply(this, arguments);
-          renderSubjectHub();
-          const backSubBtn = document.getElementById('backToSubjectHubBtn');
-          if (backSubBtn) {
-            backSubBtn.textContent = lang === 'ar' ? '→ رجوع لقائمة المادة' : '← Back to Subject';
-          }
+          syncWorkspaceLang();
         };
+
+        function wireSplitters() {
+          const grid = document.getElementById('subjectWorkspaceGrid');
+          const sLeft = document.getElementById('wsSplitterLeft');
+          const sRight = document.getElementById('wsSplitterRight');
+          if (!grid || !sLeft || !sRight) return;
+
+          const startDrag = (which, e) => {
+            if (WS.expandedPane) return;
+            e.preventDefault();
+            const splitter = which === 'left' ? sLeft : sRight;
+            splitter.classList.add('dragging');
+            document.body.classList.add('ws-resizing');
+            const rect = grid.getBoundingClientRect();
+            const startX = e.clientX;
+            const startLeft = WS.leftPct;
+            const startRight = WS.rightPct;
+
+            const onMove = (ev) => {
+              const dxPct = ((ev.clientX - startX) / Math.max(1, rect.width)) * 100;
+              if (which === 'left') {
+                const maxLeft = Math.min(55, 100 - startRight - 22);
+                WS.leftPct = Math.max(15, Math.min(maxLeft, startLeft + dxPct));
+              } else {
+                const maxRight = Math.min(55, 100 - startLeft - 22);
+                WS.rightPct = Math.max(16, Math.min(maxRight, startRight - dxPct));
+              }
+              applyWorkspaceWidths();
+            };
+
+            const onUp = () => {
+              splitter.classList.remove('dragging');
+              document.body.classList.remove('ws-resizing');
+              window.removeEventListener('pointermove', onMove);
+              window.removeEventListener('pointerup', onUp);
+              window.removeEventListener('pointercancel', onUp);
+              saveWorkspaceWidths();
+            };
+
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+            window.addEventListener('pointercancel', onUp);
+          };
+
+          sLeft.addEventListener('pointerdown', (e) => startDrag('left', e));
+          sRight.addEventListener('pointerdown', (e) => startDrag('right', e));
+
+          const resetWidths = () => {
+            WS.leftPct = 24;
+            WS.rightPct = 32;
+            applyWorkspaceWidths();
+            saveWorkspaceWidths();
+          };
+          sLeft.addEventListener('dblclick', resetWidths);
+          sRight.addEventListener('dblclick', resetWidths);
+        }
 
         const origBind = bindEvents;
         bindEvents = function () {
           origBind.apply(this, arguments);
-          document.querySelectorAll('[data-subhubview]').forEach((btn) => {
+          applyWorkspaceWidths();
+          syncWorkspaceLang();
+          wireSplitters();
+
+          // Expand / Restore buttons for all 3 panes
+          document.querySelectorAll('[data-ws-expand]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const target = btn.dataset.subhubview;
-              if (target === 'performance') {
-                State.perfSubjectId = State.selectedSubjectId;
-                State.perfFilterSourceId = 'all';
-                switchView('performance');
-              } else {
-                switchView(target);
+              const pane = btn.dataset.wsExpand;
+              WS.expandedPane = WS.expandedPane === pane ? null : pane;
+              applyWorkspaceExpandState();
+              if (pane === 'right' && WS.rightSection === 'summaries' && State.activeSumTab === 'mind-maps') {
+                renderSummaries();
               }
             });
           });
-          document.getElementById('backToSubjectHubBtn')?.addEventListener('click', () => {
-            switchView('subject-hub');
+
+          // Right-pane section switcher pills & launcher cards
+          document.querySelectorAll('[data-ws-right]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.dataset.wsRight;
+              if (target === 'launcher') {
+                WS.rightSection = null;
+                WS.inWorkspacePerf = false;
+                renderWorkspaceRightPane();
+              } else if (target === 'performance') {
+                WS.rightSection = 'performance';
+                WS.inWorkspacePerf = true;
+                renderWorkspaceRightPane();
+              } else {
+                WS.rightSection = target;
+                WS.inWorkspacePerf = false;
+                renderWorkspaceRightPane();
+              }
+            });
+          });
+
+          // Sync all 3 panes whenever source selector changes inside workspace
+          ['expSourceSelect', 'pracSourceSelect', 'sumSourceSelect'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('change', () => {
+              if (document.body.classList.contains('subject-workspace-active')) {
+                populateSourceSelects();
+                renderExplanation();
+                if (WS.rightSection === 'practice' || WS.rightSection === 'summaries') {
+                  renderWorkspaceRightPane();
+                }
+              }
+            });
+          });
+
+          // Esc key restores 3-column layout if a pane is expanded
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && WS.expandedPane && document.body.classList.contains('subject-workspace-active')) {
+              const anyModalOpen = document.querySelector('.modal-backdrop.open, .lightbox-backdrop.open');
+              if (!anyModalOpen) {
+                WS.expandedPane = null;
+                applyWorkspaceExpandState();
+              }
+            }
           });
         };
       })();
 
-      /* ================= UPDATE 3: AUDIO SUMMARY PLAYER & PWA ENGINE ================= */
-      const AudioReader = {
-        chunks: [],
+      /* ================= UPDATE 3: AI PODCAST (2 SPEAKERS) & PWA ENGINE ================= */
+      const PodcastPlayer = {
+        sourceId: null,
+        podcast: null, // { title, summary, lang, langCode, speakers: {A, B}, dialogue: [{speaker, topic, text}], generatedAt }
         index: 0,
-        lang: 'en',
-        title: '',
         rate: 1.0,
         rates: [0.75, 1.0, 1.25, 1.5, 1.75],
         isPlaying: false,
         isPaused: false,
-        utterance: null
+        utterance: null,
+        selectedLang: 'ar-eg', // 'ar-eg' | 'ar-msa' | 'en'
+        showingSetup: false,
+        modalSourceId: null
       };
+
+      const PODCAST_LANG_OPTIONS = [
+        {
+          id: 'ar-eg',
+          speechLang: 'ar-EG',
+          baseLang: 'ar',
+          titleAr: 'العربية (مصري)',
+          titleEn: 'Egyptian Arabic',
+          subAr: 'نقاش طبيعي ومبسط بالعامية المصرية',
+          subEn: 'Natural Egyptian Arabic deep-dive'
+        },
+        {
+          id: 'ar-msa',
+          speechLang: 'ar-SA',
+          baseLang: 'ar',
+          titleAr: 'العربية الفصحى',
+          titleEn: 'Modern Standard Arabic',
+          subAr: 'حوار أكاديمي واضح بالفصحى',
+          subEn: 'Clear academic Arabic dialogue'
+        },
+        {
+          id: 'en',
+          speechLang: 'en-US',
+          baseLang: 'en',
+          titleAr: 'الإنجليزية (English)',
+          titleEn: 'English',
+          subAr: 'نقاش تفصيلي باللغة الإنجليزية',
+          subEn: 'Conversational English deep-dive'
+        }
+      ];
 
       function cleanTextForSpeech(raw) {
         return String(raw || '')
@@ -13903,159 +15939,599 @@ Return strictly this JSON schema:
           .trim();
       }
 
-      function splitSpeechChunks(text) {
-        const cleaned = cleanTextForSpeech(text);
-        if (!cleaned) return [];
-        const rawParts = cleaned.split(/(?<=[.!?\u061F\u061B])\s+|\n+/);
-        const chunks = [];
-        let buf = '';
-        for (const p of rawParts) {
-          const s = p.trim();
-          if (!s) continue;
-          if ((buf + ' ' + s).length > 220 && buf) {
-            chunks.push(buf.trim());
-            buf = s;
-          } else {
-            buf = buf ? `${buf} ${s}` : s;
-          }
-        }
-        if (buf.trim()) chunks.push(buf.trim());
-        return chunks;
-      }
-
-      function pickVoiceForLang(lang) {
-        if (!('speechSynthesis' in window)) return null;
+      function pickTwoVoicesForLang(baseLang) {
+        if (!('speechSynthesis' in window)) return { A: null, B: null };
         const voices = window.speechSynthesis.getVoices() || [];
-        const prefix = lang === 'ar' ? 'ar' : 'en';
-        return (
-          voices.find((v) => (v.lang || '').toLowerCase().startsWith(prefix) && v.localService) ||
-          voices.find((v) => (v.lang || '').toLowerCase().startsWith(prefix)) ||
-          null
-        );
+        const prefix = baseLang === 'ar' ? 'ar' : 'en';
+        const matching = voices.filter((v) => (v.lang || '').toLowerCase().startsWith(prefix));
+        if (!matching.length) return { A: null, B: null };
+
+        // Try to pick two distinct voices (preferring female-like for A and male-like for B if available)
+        const femaleHint = /female|samantha|victoria|karen|moira|zira|aria|jenny|hoda|salma|laila|amira|mariam|fatima|google.*female/i;
+        const maleHint = /male|daniel|alex|david|mark|guy|christopher|naayf|tarik|maged|shakir|omar|google.*male/i;
+
+        let voiceA = matching.find((v) => femaleHint.test(v.name)) || matching[0];
+        let voiceB = matching.find((v) => v !== voiceA && maleHint.test(v.name))
+          || matching.find((v) => v !== voiceA)
+          || voiceA;
+        return { A: voiceA, B: voiceB };
       }
 
-      function updateAudioPlayerUI() {
+      function updatePodcastMiniPlayerUI() {
         const bar = document.getElementById('audioPlayerBar');
         const titleEl = document.getElementById('audioPlayerTitle');
         const subEl = document.getElementById('audioPlayerSub');
         const playBtn = document.getElementById('audioPlayPauseBtn');
         const speedBtn = document.getElementById('audioSpeedBtn');
         const progEl = document.getElementById('audioProgressBar');
+        const openStudioBtn = document.getElementById('audioOpenStudioBtn');
         if (!bar) return;
 
-        const active = AudioReader.chunks.length > 0 && (AudioReader.isPlaying || AudioReader.isPaused);
+        const dialogue = PodcastPlayer.podcast?.dialogue || [];
+        const active = dialogue.length > 0 && (PodcastPlayer.isPlaying || PodcastPlayer.isPaused);
         bar.classList.toggle('visible', active);
         if (!active) return;
 
         const isArUI = State.settings.uiLang === 'ar';
-        titleEl.textContent = AudioReader.title || (isArUI ? 'وضع الاستماع' : 'Audio Mode');
-        const curSnippet = AudioReader.chunks[AudioReader.index] || '';
-        subEl.textContent = `${AudioReader.index + 1}/${AudioReader.chunks.length} • ${curSnippet.slice(0, 85)}`;
-        playBtn.textContent = AudioReader.isPaused
+        const curTurn = dialogue[PodcastPlayer.index] || dialogue[0];
+        const spKey = curTurn?.speaker === 'B' ? 'B' : 'A';
+        const spName = PodcastPlayer.podcast?.speakers?.[spKey]?.name || (spKey === 'A' ? 'Host A' : 'Host B');
+
+        titleEl.textContent = PodcastPlayer.podcast?.title || (isArUI ? 'بودكاست AI' : 'AI Podcast');
+        subEl.textContent = `${spName} (${PodcastPlayer.index + 1}/${dialogue.length}) • ${(curTurn?.text || '').slice(0, 75)}`;
+        playBtn.textContent = PodcastPlayer.isPaused
           ? (isArUI ? 'استكمال' : 'Resume')
           : (isArUI ? 'إيقاف مؤقت' : 'Pause');
-        speedBtn.textContent = `${AudioReader.rate}x`;
-        const pct = Math.round(((AudioReader.index + 1) / Math.max(1, AudioReader.chunks.length)) * 100);
+        speedBtn.textContent = `${PodcastPlayer.rate}x`;
+        if (openStudioBtn) openStudioBtn.textContent = isArUI ? 'النص' : 'Transcript';
+        const pct = Math.round(((PodcastPlayer.index + 1) / Math.max(1, dialogue.length)) * 100);
         progEl.style.width = `${pct}%`;
+
+        // Sync active turn highlight & speaker indicator inside open modal
+        syncPodcastModalPlaybackUI();
       }
 
-      function stopAudioReader() {
+      function syncPodcastModalPlaybackUI() {
+        const modal = document.getElementById('aiPodcastModal');
+        if (!modal || !modal.classList.contains('open')) return;
+        const sameSource = PodcastPlayer.sourceId === PodcastPlayer.modalSourceId;
+        const dialogue = PodcastPlayer.podcast?.dialogue || [];
+        const curTurn = sameSource ? dialogue[PodcastPlayer.index] : null;
+        const isArUI = State.settings.uiLang === 'ar';
+
+        const modalPlayBtn = document.getElementById('podcastModalPlayBtn');
+        if (modalPlayBtn) {
+          if (sameSource && PodcastPlayer.isPlaying && !PodcastPlayer.isPaused) {
+            modalPlayBtn.textContent = isArUI ? '⏸ إيقاف مؤقت' : '⏸ Pause';
+          } else if (sameSource && PodcastPlayer.isPaused) {
+            modalPlayBtn.textContent = isArUI ? '▶ استكمال' : '▶ Resume';
+          } else {
+            modalPlayBtn.textContent = isArUI ? '▶ تشغيل البودكاست' : '▶ Play Podcast';
+          }
+        }
+        const modalSpeedBtn = document.getElementById('podcastModalSpeedBtn');
+        if (modalSpeedBtn) modalSpeedBtn.textContent = `${PodcastPlayer.rate}x`;
+
+        const pillA = document.getElementById('podcastSpeakerPillA');
+        const pillB = document.getElementById('podcastSpeakerPillB');
+        if (pillA) pillA.classList.toggle('speaking', Boolean(sameSource && PodcastPlayer.isPlaying && !PodcastPlayer.isPaused && curTurn?.speaker !== 'B'));
+        if (pillB) pillB.classList.toggle('speaking', Boolean(sameSource && PodcastPlayer.isPlaying && !PodcastPlayer.isPaused && curTurn?.speaker === 'B'));
+
+        const modalProg = document.getElementById('podcastModalProgBar');
+        if (modalProg) {
+          const pct = sameSource && dialogue.length
+            ? Math.round(((PodcastPlayer.index + 1) / dialogue.length) * 100)
+            : 0;
+          modalProg.style.width = `${pct}%`;
+        }
+        const modalCounter = document.getElementById('podcastModalTurnCounter');
+        if (modalCounter && dialogue.length) {
+          modalCounter.textContent = sameSource
+            ? `${PodcastPlayer.index + 1} / ${dialogue.length}`
+            : `0 / ${dialogue.length}`;
+        }
+
+        document.querySelectorAll('#aiPodcastModal .podcast-turn').forEach((node, idx) => {
+          const isCur = sameSource && (PodcastPlayer.isPlaying || PodcastPlayer.isPaused) && idx === PodcastPlayer.index;
+          node.classList.toggle('active', isCur);
+          if (isCur) {
+            try { node.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+          }
+        });
+      }
+
+      function stopPodcastPlayer() {
         if ('speechSynthesis' in window) {
           try { window.speechSynthesis.cancel(); } catch (_) {}
         }
-        AudioReader.chunks = [];
-        AudioReader.index = 0;
-        AudioReader.isPlaying = false;
-        AudioReader.isPaused = false;
-        AudioReader.utterance = null;
-        updateAudioPlayerUI();
+        PodcastPlayer.isPlaying = false;
+        PodcastPlayer.isPaused = false;
+        PodcastPlayer.utterance = null;
+        updatePodcastMiniPlayerUI();
+        syncPodcastModalPlaybackUI();
       }
 
-      function speakCurrentChunk() {
+      function speakPodcastTurn() {
         if (!('speechSynthesis' in window)) {
-          showToast(State.settings.uiLang === 'ar' ? 'المتصفح لا يدعم القراءة الصوتية.' : 'Speech synthesis is not supported in this browser.');
+          showToast(State.settings.uiLang === 'ar' ? 'المتصفح لا يدعم تشغيل الصوت.' : 'Speech synthesis is not supported in this browser.');
           return;
         }
-        if (AudioReader.index < 0 || AudioReader.index >= AudioReader.chunks.length) {
-          stopAudioReader();
-          showToast(State.settings.uiLang === 'ar' ? 'انتهت القراءة الصوتية.' : 'Finished audio playback.');
+        const dialogue = PodcastPlayer.podcast?.dialogue || [];
+        if (PodcastPlayer.index < 0 || PodcastPlayer.index >= dialogue.length) {
+          stopPodcastPlayer();
+          showToast(State.settings.uiLang === 'ar' ? 'انتهت حلقة البودكاست!' : 'Podcast episode finished!');
           return;
         }
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(AudioReader.chunks[AudioReader.index]);
-        u.lang = AudioReader.lang === 'ar' ? 'ar-EG' : 'en-US';
-        u.rate = AudioReader.rate;
-        const voice = pickVoiceForLang(AudioReader.lang);
-        if (voice) u.voice = voice;
+        const turn = dialogue[PodcastPlayer.index];
+        const spokenText = cleanTextForSpeech(turn.text);
+        if (!spokenText) {
+          PodcastPlayer.index++;
+          return speakPodcastTurn();
+        }
+
+        const baseLang = PodcastPlayer.podcast?.baseLang || 'en';
+        const speechLang = PodcastPlayer.podcast?.speechLang || (baseLang === 'ar' ? 'ar-EG' : 'en-US');
+        const voices = pickTwoVoicesForLang(baseLang);
+        const isSpeakerB = turn.speaker === 'B';
+
+        const u = new SpeechSynthesisUtterance(spokenText);
+        u.lang = speechLang;
+        u.rate = PodcastPlayer.rate;
+        // Distinct pitch & voice per speaker so Host A and Host B sound clearly different
+        u.pitch = isSpeakerB ? 0.88 : 1.08;
+        const chosenVoice = isSpeakerB ? voices.B : voices.A;
+        if (chosenVoice) u.voice = chosenVoice;
 
         u.onend = () => {
-          if (!AudioReader.isPlaying || AudioReader.isPaused) return;
-          AudioReader.index++;
-          if (AudioReader.index < AudioReader.chunks.length) {
-            speakCurrentChunk();
+          if (!PodcastPlayer.isPlaying || PodcastPlayer.isPaused) return;
+          PodcastPlayer.index++;
+          if (PodcastPlayer.index < dialogue.length) {
+            speakPodcastTurn();
           } else {
-            stopAudioReader();
-            showToast(State.settings.uiLang === 'ar' ? 'انتهت القراءة الصوتية.' : 'Finished audio playback.');
+            stopPodcastPlayer();
+            showToast(State.settings.uiLang === 'ar' ? 'انتهت حلقة البودكاست!' : 'Podcast episode finished!');
           }
         };
         u.onerror = () => {
-          AudioReader.isPlaying = false;
-          AudioReader.isPaused = false;
-          updateAudioPlayerUI();
+          PodcastPlayer.isPlaying = false;
+          PodcastPlayer.isPaused = false;
+          updatePodcastMiniPlayerUI();
         };
 
-        AudioReader.utterance = u;
-        AudioReader.isPlaying = true;
-        AudioReader.isPaused = false;
-        updateAudioPlayerUI();
+        PodcastPlayer.utterance = u;
+        PodcastPlayer.isPlaying = true;
+        PodcastPlayer.isPaused = false;
+        updatePodcastMiniPlayerUI();
         window.speechSynthesis.speak(u);
       }
 
-      function startAudioReading(title, text, lang = 'en') {
+      function startPodcastPlayback(sourceId, podcastObj, startIndex = 0) {
+        if (!podcastObj || !Array.isArray(podcastObj.dialogue) || !podcastObj.dialogue.length) return;
+        PodcastPlayer.sourceId = sourceId;
+        PodcastPlayer.podcast = podcastObj;
+        PodcastPlayer.index = Math.max(0, Math.min(podcastObj.dialogue.length - 1, startIndex));
+        PodcastPlayer.isPlaying = true;
+        PodcastPlayer.isPaused = false;
+        speakPodcastTurn();
+      }
+
+      function togglePodcastPlayPause(sourceId, podcastObj) {
         if (!('speechSynthesis' in window)) {
-          showToast(State.settings.uiLang === 'ar' ? 'المتصفح لا يدعم وضع الاستماع.' : 'Text-to-speech is not supported in this browser.');
+          showToast(State.settings.uiLang === 'ar' ? 'المتصفح لا يدعم تشغيل الصوت.' : 'Speech synthesis is not supported in this browser.');
           return;
         }
-        const chunks = splitSpeechChunks(text);
-        if (!chunks.length) {
-          showToast(State.settings.uiLang === 'ar' ? 'لا يوجد نص كافٍ للقراءة الصوتية.' : 'No text available to read aloud.');
+        const sameSource = PodcastPlayer.sourceId === sourceId && PodcastPlayer.podcast === podcastObj;
+        if (sameSource && PodcastPlayer.isPaused) {
+          PodcastPlayer.isPaused = false;
+          PodcastPlayer.isPlaying = true;
+          window.speechSynthesis.resume();
+          updatePodcastMiniPlayerUI();
+        } else if (sameSource && PodcastPlayer.isPlaying) {
+          PodcastPlayer.isPaused = true;
+          window.speechSynthesis.pause();
+          updatePodcastMiniPlayerUI();
+        } else {
+          startPodcastPlayback(sourceId, podcastObj, 0);
+        }
+      }
+
+      async function generateAiPodcastForSource(sourceId, langId, customNotes = '') {
+        if (State.isGenerating) {
+          showToast(State.settings.uiLang === 'ar' ? 'يوجد مهمة توليد أخرى قيد التشغيل حاليًا.' : 'Another generation task is already running.');
           return;
         }
-        AudioReader.title = title;
-        AudioReader.lang = lang === 'ar' ? 'ar' : 'en';
-        AudioReader.chunks = chunks;
-        AudioReader.index = 0;
-        AudioReader.isPlaying = true;
-        AudioReader.isPaused = false;
-        speakCurrentChunk();
-      }
-
-      function buildChapterAudioText(ch) {
-        if (!ch || !ch.explanation) return '';
-        const exp = ch.explanation;
-        const parts = [ch.title];
-        if (exp.overview) parts.push(exp.overview);
-        for (const ds of (exp.detailedSections || [])) {
-          if (ds.heading) parts.push(ds.heading);
-          if (ds.content) parts.push(ds.content);
-          if (Array.isArray(ds.subPoints) && ds.subPoints.length) parts.push(ds.subPoints.join('. '));
+        const src = State.sources.find((s) => s.id === sourceId);
+        if (!src) return;
+        if (!State.settings.apiKey) {
+          closeAiPodcastModal();
+          showToast(State.settings.uiLang === 'ar' ? 'أضف مفتاح Gemini API في الإعدادات أولًا.' : 'Please add your Gemini API key in Settings first.');
+          return switchView('settings');
         }
-        if (Array.isArray(exp.keyPoints) && exp.keyPoints.length) parts.push(exp.keyPoints.join('. '));
-        if (Array.isArray(exp.analogies) && exp.analogies.length) parts.push(exp.analogies.join('. '));
-        return parts.join('\n');
-      }
 
-      function buildSummaryAudioText(summaryObj) {
-        if (!summaryObj) return '';
-        const parts = [summaryObj.title || '', summaryObj.subtitle || ''];
-        for (const sec of (summaryObj.sections || [])) {
-          if (sec.heading) parts.push(sec.heading);
-          for (const d of (sec.definitions || [])) {
-            parts.push(`${d.term}: ${d.meaning}`);
+        const langOpt = PODCAST_LANG_OPTIONS.find((o) => o.id === langId) || PODCAST_LANG_OPTIONS[0];
+        State.isGenerating = true;
+        State.pauseRequested = false;
+        State.generatingSourceId = sourceId;
+        setGenBanner(
+          true,
+          `AI Podcast: ${src.name}`,
+          State.settings.uiLang === 'ar'
+            ? `جاري إنشاء حلقة بودكاست تفصيلية بين متحدثين (${langOpt.titleAr})...`
+            : `Generating detailed 2-speaker AI Podcast (${langOpt.titleEn})...`,
+          50
+        );
+
+        const level = State.settings.academicLevel || 'Undergraduate Faculty of Science student';
+        const srcBlock = buildSourceAttachmentBlock(src);
+        const combinedNotes = [src.aiNotes, customNotes].filter((x) => (x || '').trim()).join('\n');
+        const notesDir = combinedNotes ? `\nIMPORTANT STUDENT INSTRUCTIONS: ${combinedNotes}` : '';
+
+        let langInstructions = '';
+        let defaultSpA = { name: 'Alex', role: 'Host' };
+        let defaultSpB = { name: 'Jordan', role: 'Expert' };
+        if (langOpt.id === 'ar-eg') {
+          langInstructions = 'Write the ENTIRE podcast script in natural, engaging, smart Egyptian Arabic (العامية المصرية الراقية والمبسطة) suitable for university students. Keep essential scientific/technical terms in English only when natural, and pronounce/explain them smoothly so Text-to-Speech reads them clearly.';
+          defaultSpA = { name: 'سارة', role: 'مقدمة البودكاست' };
+          defaultSpB = { name: 'كريم', role: 'الخبير الأكاديمي' };
+        } else if (langOpt.id === 'ar-msa') {
+          langInstructions = 'Write the ENTIRE podcast script in clear, fluent, engaging Modern Standard Arabic (العربية الفصحى المبسطة والشيقة) suitable for university students. Explain scientific terms smoothly.';
+          defaultSpA = { name: 'سارة', role: 'مقدمة البودكاست' };
+          defaultSpB = { name: 'كريم', role: 'الخبير الأكاديمي' };
+        } else {
+          langInstructions = 'Write the ENTIRE podcast script in natural, engaging, deep-dive conversational English (like a top science & study podcast such as NotebookLM Audio Overview) suitable for university students.';
+        }
+
+        try {
+          const system = `You are an elite AI Podcast producer creating a deep, thorough, natural two-speaker educational podcast for a ${level}.
+${langInstructions}${notesDir}
+CRITICAL RULES:
+- Base EVERY fact, definition, rule, mechanism, and example STRICTLY on the attached study source.
+- Discuss the source in REAL DETAIL — cover ALL major sections, key definitions, underlying mechanisms/logic, formulas (explained naturally in spoken words — NO raw LaTeX like $x^2$ or \frac, write them how a human speaks them aloud!), real-world analogies, and exam pitfalls.
+- Make the conversation feel 100% genuine and dynamic between Speaker A (${defaultSpA.name} — curious host who asks sharp questions, summarizes tricky parts, and challenges assumptions) and Speaker B (${defaultSpB.name} — knowledgeable expert who unpacks every concept step-by-step with clarity and concrete examples).
+- Produce 22 to 32 rich, substantive conversational turns (each turn 2 to 5 natural spoken sentences) so it feels like a complete deep-dive podcast episode.
+- Do NOT include stage directions like [laughs] or *music* because this script will be spoken aloud directly.
+- Respond ONLY with valid JSON matching the exact schema.`;
+
+          const prompt = `Create a comprehensive, detailed 2-speaker AI Podcast episode discussing the entire attached source "${src.name}".
+Return strictly this JSON schema:
+{
+  "title": "Catchy episode title in the chosen language",
+  "summary": "Brief 1-2 sentence overview of what the two hosts discuss",
+  "speakers": {
+    "A": { "name": "${defaultSpA.name}", "role": "${defaultSpA.role}" },
+    "B": { "name": "${defaultSpB.name}", "role": "${defaultSpB.role}" }
+  },
+  "dialogue": [
+    {
+      "speaker": "A",
+      "topic": "Short topic label for this segment",
+      "text": "Natural spoken line without stage directions or raw LaTeX"
+    },
+    {
+      "speaker": "B",
+      "topic": "Short topic label for this segment",
+      "text": "Detailed, clear spoken response explaining the concept thoroughly"
+    }
+  ]
+}`;
+
+          const res = await callGemini({
+            system,
+            userContent: [srcBlock, { type: 'text', text: prompt }],
+            maxTokens: 16384
+          });
+
+          const rawDialogue = Array.isArray(res.dialogue) ? res.dialogue : [];
+          const cleanDialogue = rawDialogue
+            .filter((d) => d && String(d.text || '').trim())
+            .map((d, idx) => ({
+              speaker: String(d.speaker || '').toUpperCase() === 'B' ? 'B' : (idx % 2 === 1 && !d.speaker ? 'B' : 'A'),
+              topic: String(d.topic || '').trim(),
+              text: String(d.text || '').trim()
+            }));
+
+          if (!cleanDialogue.length) {
+            throw new Error('AI returned an empty podcast script. Please try again.');
           }
-          if (Array.isArray(sec.keyPoints) && sec.keyPoints.length) parts.push(sec.keyPoints.join('. '));
+
+          src.aiPodcast = {
+            title: res.title || `${src.name} — AI Podcast`,
+            summary: res.summary || '',
+            langId: langOpt.id,
+            baseLang: langOpt.baseLang,
+            speechLang: langOpt.speechLang,
+            langLabelAr: langOpt.titleAr,
+            langLabelEn: langOpt.titleEn,
+            notes: (customNotes || '').trim(),
+            speakers: {
+              A: {
+                name: res.speakers?.A?.name || defaultSpA.name,
+                role: res.speakers?.A?.role || defaultSpA.role
+              },
+              B: {
+                name: res.speakers?.B?.name || defaultSpB.name,
+                role: res.speakers?.B?.role || defaultSpB.role
+              }
+            },
+            dialogue: cleanDialogue,
+            generatedAt: new Date().toISOString()
+          };
+
+          await dbPut('sources', src);
+          logAccomplishment('AI Podcast', src.aiPodcast.title, src.name, `${cleanDialogue.length} turns`);
+          PodcastPlayer.showingSetup = false;
+          PodcastPlayer.modalSourceId = src.id;
+          showToast(State.settings.uiLang === 'ar' ? 'تم إنشاء حلقة الـ AI Podcast بنجاح!' : 'AI Podcast episode is ready!');
+          renderAiPodcastModal();
+          startPodcastPlayback(src.id, src.aiPodcast, 0);
+        } catch (err) {
+          showToast(`AI Podcast failed: ${err.message}`, 5000);
+          renderAiPodcastModal();
+        } finally {
+          State.isGenerating = false;
+          State.pauseRequested = false;
+          State.generatingSourceId = null;
+          setGenBanner(false);
         }
-        return parts.filter(Boolean).join('\n');
+      }
+
+      function openAiPodcastModal(sourceId) {
+        const src = State.sources.find((s) => s.id === sourceId);
+        if (!src) return;
+        PodcastPlayer.modalSourceId = src.id;
+        if (!src.aiPodcast) {
+          PodcastPlayer.selectedLang = src.language === 'ar' ? 'ar-eg' : 'en';
+          PodcastPlayer.showingSetup = true;
+        } else {
+          PodcastPlayer.selectedLang = src.aiPodcast.langId || (src.aiPodcast.baseLang === 'ar' ? 'ar-eg' : 'en');
+          PodcastPlayer.showingSetup = false;
+        }
+        renderAiPodcastModal();
+        document.getElementById('aiPodcastModal')?.classList.add('open');
+      }
+
+      function closeAiPodcastModal() {
+        document.getElementById('aiPodcastModal')?.classList.remove('open');
+      }
+
+      function renderAiPodcastModal() {
+        const body = document.getElementById('aiPodcastModalBody');
+        const titleEl = document.getElementById('aiPodcastModalTitle');
+        const subEl = document.getElementById('aiPodcastModalSub');
+        if (!body) return;
+        body.innerHTML = '';
+
+        const isArUI = State.settings.uiLang === 'ar';
+        const src = State.sources.find((s) => s.id === PodcastPlayer.modalSourceId);
+        if (!src) {
+          body.appendChild(el('p', { text: isArUI ? 'لم يتم اختيار مصدر.' : 'No source selected.' }));
+          return;
+        }
+
+        if (titleEl) titleEl.textContent = isArUI ? 'استوديو AI Podcast' : 'AI Podcast Studio';
+        if (subEl) subEl.textContent = src.name;
+
+        const pod = src.aiPodcast;
+        if (!pod || PodcastPlayer.showingSetup) {
+          // SETUP / LANGUAGE SELECTION SCREEN
+          const langGrid = el('div', { className: 'podcast-lang-grid' });
+          for (const opt of PODCAST_LANG_OPTIONS) {
+            const isActive = PodcastPlayer.selectedLang === opt.id;
+            langGrid.appendChild(el('button', {
+              type: 'button',
+              className: `podcast-lang-card ${isActive ? 'active' : ''}`,
+              onClick: () => {
+                PodcastPlayer.selectedLang = opt.id;
+                renderAiPodcastModal();
+              }
+            }, [
+              el('span', { className: 'podcast-lang-title', text: isArUI ? opt.titleAr : opt.titleEn }),
+              el('span', { className: 'podcast-lang-sub', text: isArUI ? opt.subAr : opt.subEn })
+            ]));
+          }
+
+          const notesArea = el('textarea', {
+            className: 'textarea',
+            id: 'podcastCustomNotesInput',
+            dir: 'auto',
+            style: { minHeight: '78px' },
+            placeholder: isArUI
+              ? 'مثال: ركزوا على القوانين والأمثلة العملية، أو ناقشوا أهم أسئلة الامتحان...'
+              : 'e.g., Focus on key formulas, real-world examples, and likely exam questions...'
+          });
+          notesArea.value = pod?.notes || '';
+
+          const genBtn = el('button', {
+            type: 'button',
+            className: 'btn btn-primary btn-lg',
+            disabled: State.isGenerating,
+            text: State.isGenerating
+              ? (isArUI ? 'جاري إنشاء البودكاست...' : 'Generating Podcast...')
+              : (isArUI ? 'إنشاء حلقة AI Podcast' : 'Generate AI Podcast'),
+            onClick: () => {
+              generateAiPodcastForSource(src.id, PodcastPlayer.selectedLang, notesArea.value);
+            }
+          });
+
+          const actionsRow = el('div', { style: { display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '16px', flexWrap: 'wrap' } }, [
+            pod ? el('button', {
+              type: 'button',
+              className: 'btn btn-secondary',
+              text: isArUI ? 'العودة للحلقة الحالية' : 'Back to Current Episode',
+              onClick: () => {
+                PodcastPlayer.showingSetup = false;
+                renderAiPodcastModal();
+              }
+            }) : null,
+            genBtn
+          ]);
+
+          body.appendChild(el('div', { className: 'alert alert-info', style: { fontSize: '13px' } }, [
+            el('div', {
+              text: isArUI
+                ? 'سيقوم الذكاء الاصطناعي بإنشاء حوار بودكاست مفصّل بين متحدثَين يناقشان كامل محتوى هذا المصدر بأسلوب شيّق وعميق.'
+                : 'AI will create a detailed, deep-dive podcast conversation between two hosts discussing this entire source.'
+            })
+          ]));
+
+          body.appendChild(el('div', { className: 'form-group' }, [
+            el('label', { className: 'form-label', text: isArUI ? 'اختر لغة البودكاست قبل الإنشاء' : 'Choose Podcast Language Before Generating' }),
+            langGrid
+          ]));
+
+          body.appendChild(el('div', { className: 'form-group', style: { marginBottom: '0' } }, [
+            el('label', { className: 'form-label', for: 'podcastCustomNotesInput', text: isArUI ? 'توجيهات إضافية للمتحدثين (اختياري)' : 'Optional Focus / Notes for the Hosts' }),
+            notesArea
+          ]));
+
+          body.appendChild(actionsRow);
+          return;
+        }
+
+        // PLAYER + INTERACTIVE 2-SPEAKER TRANSCRIPT SCREEN
+        const podDir = pod.baseLang === 'ar' ? 'rtl' : 'ltr';
+        const spA = pod.speakers?.A || { name: 'Host A', role: 'Host' };
+        const spB = pod.speakers?.B || { name: 'Host B', role: 'Expert' };
+
+        const playerCard = el('div', { className: 'podcast-player-card' }, [
+          el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', flexWrap: 'wrap' } }, [
+            el('div', { style: { flex: '1', minWidth: '200px' } }, [
+              el('h3', { style: { margin: '0 0 4px', fontSize: '17px' }, dir: podDir, text: pod.title }),
+              pod.summary ? el('p', { style: { margin: '0', fontSize: '13px', color: 'var(--text-secondary)' }, dir: podDir, text: pod.summary }) : null
+            ]),
+            el('span', { className: 'badge badge-ready', text: isArUI ? (pod.langLabelAr || pod.baseLang.toUpperCase()) : (pod.langLabelEn || pod.baseLang.toUpperCase()) })
+          ]),
+
+          el('div', { className: 'podcast-speakers-row' }, [
+            el('span', { className: 'podcast-speaker-pill speaker-a', id: 'podcastSpeakerPillA' }, [
+              el('span', { text: `🎙 ${spA.name}` }),
+              spA.role ? el('span', { style: { opacity: '0.72', fontWeight: '500' }, text: `• ${spA.role}` }) : null
+            ]),
+            el('span', { className: 'podcast-speaker-pill speaker-b', id: 'podcastSpeakerPillB' }, [
+              el('span', { text: `🎙 ${spB.name}` }),
+              spB.role ? el('span', { style: { opacity: '0.72', fontWeight: '500' }, text: `• ${spB.role}` }) : null
+            ]),
+            el('span', { id: 'podcastModalTurnCounter', style: { marginInlineStart: 'auto', fontSize: '12px', color: 'var(--text-muted)', fontWeight: '700' }, text: `0 / ${pod.dialogue.length}` })
+          ]),
+
+          el('div', { className: 'progress-track', style: { marginBottom: '12px' } }, [
+            el('div', { className: 'progress-fill', id: 'podcastModalProgBar', style: { width: '0%' } })
+          ]),
+
+          el('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' } }, [
+            el('div', { style: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' } }, [
+              el('button', {
+                type: 'button',
+                className: 'icon-btn',
+                style: { width: '34px', height: '34px', fontSize: '13px' },
+                title: isArUI ? 'الفقرة السابقة' : 'Previous turn',
+                text: '⏮',
+                onClick: () => {
+                  if (PodcastPlayer.sourceId !== src.id) {
+                    startPodcastPlayback(src.id, pod, 0);
+                  } else {
+                    PodcastPlayer.index = Math.max(0, PodcastPlayer.index - 1);
+                    speakPodcastTurn();
+                  }
+                }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-primary btn-sm',
+                id: 'podcastModalPlayBtn',
+                text: isArUI ? '▶ تشغيل البودكاست' : '▶ Play Podcast',
+                onClick: () => togglePodcastPlayPause(src.id, pod)
+              }),
+              el('button', {
+                type: 'button',
+                className: 'icon-btn',
+                style: { width: '34px', height: '34px', fontSize: '13px' },
+                title: isArUI ? 'الفقرة التالية' : 'Next turn',
+                text: '⏭',
+                onClick: () => {
+                  if (PodcastPlayer.sourceId !== src.id) {
+                    startPodcastPlayback(src.id, pod, 0);
+                  } else {
+                    PodcastPlayer.index = Math.min(pod.dialogue.length - 1, PodcastPlayer.index + 1);
+                    speakPodcastTurn();
+                  }
+                }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'audio-speed-btn',
+                id: 'podcastModalSpeedBtn',
+                text: `${PodcastPlayer.rate}x`,
+                onClick: () => {
+                  const idx = PodcastPlayer.rates.indexOf(PodcastPlayer.rate);
+                  PodcastPlayer.rate = PodcastPlayer.rates[(idx + 1) % PodcastPlayer.rates.length];
+                  updatePodcastMiniPlayerUI();
+                  syncPodcastModalPlaybackUI();
+                  if (PodcastPlayer.sourceId === src.id && PodcastPlayer.isPlaying && !PodcastPlayer.isPaused) {
+                    speakPodcastTurn();
+                  }
+                }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-secondary btn-sm',
+                text: isArUI ? 'إيقاف' : 'Stop',
+                onClick: stopPodcastPlayer
+              })
+            ]),
+
+            el('div', { style: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' } }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline btn-sm',
+                text: isArUI ? 'نسخ السكربت' : 'Copy Script',
+                onClick: async () => {
+                  const scriptTxt = `${pod.title}\n\n` + pod.dialogue.map((d) => {
+                    const nm = d.speaker === 'B' ? spB.name : spA.name;
+                    return `${nm}: ${d.text}`;
+                  }).join('\n\n');
+                  try {
+                    await navigator.clipboard.writeText(scriptTxt);
+                    showToast(isArUI ? 'تم نسخ نص البودكاست!' : 'Podcast script copied!');
+                  } catch (_) {
+                    showToast(isArUI ? 'تعذر النسخ التلقائي.' : 'Could not copy automatically.');
+                  }
+                }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-outline btn-sm',
+                text: isArUI ? 'تغيير اللغة / إعادة التوليد' : 'Change Language / Regenerate',
+                onClick: () => {
+                  PodcastPlayer.showingSetup = true;
+                  renderAiPodcastModal();
+                }
+              })
+            ])
+          ])
+        ]);
+
+        const transcriptWrap = el('div', { className: 'podcast-transcript', dir: podDir });
+        pod.dialogue.forEach((turn, idx) => {
+          const isB = turn.speaker === 'B';
+          const spObj = isB ? spB : spA;
+          transcriptWrap.appendChild(el('div', {
+            className: 'podcast-turn',
+            onClick: () => startPodcastPlayback(src.id, pod, idx)
+          }, [
+            el('div', { className: 'podcast-turn-head' }, [
+              el('span', { className: `podcast-turn-speaker ${isB ? 'sp-b' : 'sp-a'}`, text: `${spObj.name}${turn.topic ? ' • ' + turn.topic : ''}` }),
+              el('span', { style: { color: 'var(--text-muted)', fontSize: '11px' }, text: `#${idx + 1}` })
+            ]),
+            el('div', { className: 'podcast-turn-text', text: turn.text })
+          ]));
+        });
+
+        body.appendChild(playerCard);
+        body.appendChild(el('div', { style: { fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }, text: isArUI ? 'اضغط على أي فقرة للانتقال إليها مباشرة:' : 'Click any dialogue turn to jump directly to it:' }));
+        body.appendChild(transcriptWrap);
+        syncPodcastModalPlaybackUI();
       }
 
       /* ================= PWA ICON, MANIFEST & INSTALL ENGINE ================= */
@@ -14117,10 +16593,37 @@ Return strictly this JSON schema:
 
       function initPWA() {
         try {
+          const icon192 = createKnoviaIconDataUrl(192);
+          const icon512 = createKnoviaIconDataUrl(512);
+          const fav = document.getElementById('knoviaFavicon');
+          const apple = document.getElementById('knoviaAppleIcon');
+          if (fav) fav.href = icon192;
+          if (apple) apple.href = icon192;
+
+          const manifest = {
+            name: 'Knovia — Smart Interactive Study Platform',
+            short_name: 'Knovia',
+            description: 'Smart AI study platform — structured explanations, flashcards, practice banks, A4 summaries, and mind maps.',
+            start_url: window.location.href.split('#')[0],
+            display: 'standalone',
+            background_color: '#07060E',
+            theme_color: '#07060E',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const mUrl = URL.createObjectURL(mBlob);
+          const mLink = document.getElementById('knoviaManifestLink');
+          if (mLink) mLink.href = mUrl;
+
+          // Register lightweight Service Worker when on HTTPS or localhost
           if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-            navigator.serviceWorker.register('./sw.js').catch((err) => {
-              console.warn('ServiceWorker registration failed:', err);
-            });
+            const swCode = `self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim())); self.addEventListener('fetch', () => {});`;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
           }
         } catch (err) {
           console.warn('PWA init warning:', err);
@@ -14160,24 +16663,24 @@ Return strictly this JSON schema:
         );
       }
 
-      /* Wire Update 3 hooks into Explanations, Summaries, Language & Events */
+      /* Wire Update 3 hooks (AI Podcast Studio + PWA) into Explanations, Summaries, Language & Events */
       (function wireUpdate3() {
         const origRenderExp = renderExplanation;
         renderExplanation = function () {
           origRenderExp.apply(this, arguments);
           const src = getSubjectSources().find((s) => s.id === State.selectedSourceId);
           const ch = src?.chapters?.[State.selectedChapterIdx];
-          if (!ch || !ch.generated || !ch.explanation) return;
+          if (!src || !ch || !ch.generated || !ch.explanation) return;
           const container = document.getElementById('explanationContent');
           const mainCard = container?.querySelector('.split-layout > .card:last-child');
           const actionsBar = mainCard?.querySelector('div > div:last-child');
-          if (actionsBar && !actionsBar.querySelector('.listen-exp-btn')) {
+          if (actionsBar && !actionsBar.querySelector('.ai-podcast-btn')) {
             const isArUI = State.settings.uiLang === 'ar';
             actionsBar.prepend(el('button', {
               type: 'button',
-              className: 'btn btn-secondary btn-sm listen-exp-btn',
-              text: isArUI ? 'استماع للشرح' : 'Listen',
-              onClick: () => startAudioReading(ch.title, buildChapterAudioText(ch), src.language || 'en')
+              className: 'btn btn-secondary btn-sm ai-podcast-btn',
+              text: isArUI ? '🎙 AI Podcast' : '🎙 AI Podcast',
+              onClick: () => openAiPodcastModal(src.id)
             }));
           }
         };
@@ -14185,36 +16688,19 @@ Return strictly this JSON schema:
         const origRenderSum = renderSummaries;
         renderSummaries = function () {
           origRenderSum.apply(this, arguments);
-          if (State.activeSumTab === 'mind-maps') return;
+          if (State.activeSumTab === 'mind-maps' || State.activeSumTab === 'curriculum-summary') return;
           const toolbar = document.getElementById('summaryToolbar');
-          if (!toolbar || toolbar.querySelector('.listen-sum-btn')) return;
+          if (!toolbar || toolbar.querySelector('.ai-podcast-btn')) return;
 
-          const isArUI = State.settings.uiLang === 'ar';
-          let sumObj = null;
-          let sumLang = 'en';
-          let sumTitle = '';
-
-          if (State.activeSumTab === 'curriculum-summary') {
-            const sub = getActiveSubject();
-            sumObj = sub?.curriculumSummary || null;
-            sumLang = sumObj?.language || 'en';
-            sumTitle = sumObj?.title || (sub ? `${sub.name} — Curriculum Summary` : 'Curriculum Summary');
-          } else {
-            const src = getSubjectSources().find((s) => s.id === State.selectedSourceId);
-            sumObj = src?.summary || null;
-            sumLang = src?.language || 'en';
-            sumTitle = sumObj?.title || src?.name || 'Summary';
-          }
-
-          if (sumObj && Array.isArray(sumObj.sections) && sumObj.sections.length) {
-            const btnRow = toolbar.querySelector('div') || toolbar;
-            btnRow.appendChild(el('button', {
-              type: 'button',
-              className: 'btn btn-secondary btn-sm listen-sum-btn',
-              text: isArUI ? 'استماع للملخص' : 'Listen to Summary',
-              onClick: () => startAudioReading(sumTitle, buildSummaryAudioText(sumObj), sumLang)
-            }));
-          }
+          const src = getSubjectSources().find((s) => s.id === State.selectedSourceId);
+          if (!src) return;
+          const btnRow = toolbar.querySelector('div') || toolbar;
+          btnRow.appendChild(el('button', {
+            type: 'button',
+            className: 'btn btn-secondary btn-sm ai-podcast-btn',
+            text: '🎙 AI Podcast',
+            onClick: () => openAiPodcastModal(src.id)
+          }));
         };
 
         const origApplyLang3 = applyUILanguage;
@@ -14222,7 +16708,10 @@ Return strictly this JSON schema:
           origApplyLang3.apply(this, arguments);
           const pwaTxt = document.getElementById('installPwaMenuTxt');
           if (pwaTxt) pwaTxt.textContent = lang === 'ar' ? 'تثبيت التطبيق (PWA)' : 'Install App (PWA)';
-          updateAudioPlayerUI();
+          updatePodcastMiniPlayerUI();
+          if (document.getElementById('aiPodcastModal')?.classList.contains('open')) {
+            renderAiPodcastModal();
+          }
         };
 
         const origBind3 = bindEvents;
@@ -14235,44 +16724,53 @@ Return strictly this JSON schema:
             triggerPwaInstall();
           });
 
+          document.getElementById('closeAiPodcastBtn')?.addEventListener('click', closeAiPodcastModal);
+          document.getElementById('aiPodcastModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'aiPodcastModal') closeAiPodcastModal();
+          });
+          document.getElementById('audioOpenStudioBtn')?.addEventListener('click', () => {
+            if (PodcastPlayer.sourceId) openAiPodcastModal(PodcastPlayer.sourceId);
+          });
+          document.getElementById('audioPlayerOpenModalArea')?.addEventListener('click', () => {
+            if (PodcastPlayer.sourceId) openAiPodcastModal(PodcastPlayer.sourceId);
+          });
+
           document.getElementById('audioPlayPauseBtn')?.addEventListener('click', () => {
-            if (!('speechSynthesis' in window)) return;
-            if (AudioReader.isPaused) {
-              AudioReader.isPaused = false;
-              AudioReader.isPlaying = true;
-              window.speechSynthesis.resume();
-              updateAudioPlayerUI();
-            } else {
-              AudioReader.isPaused = true;
-              window.speechSynthesis.pause();
-              updateAudioPlayerUI();
-            }
+            if (!PodcastPlayer.podcast) return;
+            togglePodcastPlayPause(PodcastPlayer.sourceId, PodcastPlayer.podcast);
           });
 
           document.getElementById('audioPrevBtn')?.addEventListener('click', () => {
-            if (!AudioReader.chunks.length) return;
-            AudioReader.index = Math.max(0, AudioReader.index - 1);
-            speakCurrentChunk();
+            const dlg = PodcastPlayer.podcast?.dialogue || [];
+            if (!dlg.length) return;
+            PodcastPlayer.index = Math.max(0, PodcastPlayer.index - 1);
+            speakPodcastTurn();
           });
 
           document.getElementById('audioNextBtn')?.addEventListener('click', () => {
-            if (!AudioReader.chunks.length) return;
-            AudioReader.index = Math.min(AudioReader.chunks.length - 1, AudioReader.index + 1);
-            speakCurrentChunk();
+            const dlg = PodcastPlayer.podcast?.dialogue || [];
+            if (!dlg.length) return;
+            PodcastPlayer.index = Math.min(dlg.length - 1, PodcastPlayer.index + 1);
+            speakPodcastTurn();
           });
 
           document.getElementById('audioSpeedBtn')?.addEventListener('click', () => {
-            const idx = AudioReader.rates.indexOf(AudioReader.rate);
-            AudioReader.rate = AudioReader.rates[(idx + 1) % AudioReader.rates.length];
-            updateAudioPlayerUI();
-            if (AudioReader.isPlaying && !AudioReader.isPaused) {
-              speakCurrentChunk();
+            const idx = PodcastPlayer.rates.indexOf(PodcastPlayer.rate);
+            PodcastPlayer.rate = PodcastPlayer.rates[(idx + 1) % PodcastPlayer.rates.length];
+            updatePodcastMiniPlayerUI();
+            if (PodcastPlayer.isPlaying && !PodcastPlayer.isPaused) {
+              speakPodcastTurn();
             }
           });
 
-          document.getElementById('audioStopBtn')?.addEventListener('click', stopAudioReader);
+          document.getElementById('audioStopBtn')?.addEventListener('click', stopPodcastPlayer);
           window.addEventListener('beforeunload', () => {
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('aiPodcastModal')?.classList.contains('open')) {
+              closeAiPodcastModal();
+            }
           });
         };
       })();
@@ -14339,5 +16837,322 @@ Return strictly this JSON schema:
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
+
+  <!-- ================= MODAL: CONTACT US & LOCAL ARCHIVE ================= -->
+  <div class="modal-backdrop no-print" id="contactUsModal" role="dialog" aria-modal="true" aria-labelledby="contactUsModalTitle">
+    <div class="modal" style="max-width:540px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="contactUsModalTitle">Contact Us</h2>
+        <button type="button" class="icon-btn" id="closeContactUsBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contactNameInput" id="contactNameLabel">Your Name / Username</label>
+        <input type="text" class="input" id="contactNameInput" placeholder="e.g., Ahmed Gamal" dir="auto" />
+        <div class="form-hint" id="contactAccountHint"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contactSubjectInput" id="contactSubjectLabel">Subject (Optional)</label>
+        <input type="text" class="input" id="contactSubjectInput" placeholder="e.g., Feature suggestion, Bug report, Feedback..." dir="auto" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="contactMessageInput" id="contactMessageLabel">Your Message</label>
+        <textarea class="textarea" id="contactMessageInput" style="min-height:110px;" placeholder="Write your suggestion or message here..." dir="auto"></textarea>
+      </div>
+
+      <div id="contactStatusMsg" style="display:none; font-size:13px; font-weight:600; margin-bottom:12px; padding:10px 12px; border-radius:var(--radius-sm); line-height:1.5;"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+        <button type="button" class="btn btn-secondary" id="cancelContactUsBtn">Close</button>
+        <button type="button" class="btn btn-primary" id="sendContactUsBtn">Send Feedback</button>
+      </div>
+
+      <div style="border-top:1px solid var(--border-color); padding-top:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:13.5px;" id="contactArchiveHeading">Sent Messages Archive</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="clearContactArchiveBtn" style="font-size:11.5px; padding:4px 10px;">Clear Archive</button>
+        </div>
+        <div id="contactArchiveList" class="contact-archive-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ARCHIVE_KEY = 'knovia_contact_archive_v1';
+      const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+      const WEB3FORMS_ACCESS_KEY = 'e46d0249-1c98-4453-826a-202da1e89192';
+
+      function isAr() {
+        return document.documentElement.getAttribute('lang') === 'ar';
+      }
+
+      function getActiveAccountIdentity() {
+        try {
+          const cloudRaw = localStorage.getItem('knovia_cloud_session_v1');
+          if (cloudRaw) {
+            const c = JSON.parse(cloudRaw);
+            const uname = (c?.username || '').trim();
+            const email = (c?.email || '').trim();
+            const display = uname && !uname.includes('@') ? `@${uname}` : (uname || email);
+            if (display) return { displayName: display, email: email.includes('@') ? email : '', mode: 'cloud' };
+          }
+        } catch (_) {}
+        try {
+          const localUser = (localStorage.getItem('studyforge_active_user_v1') || '').trim();
+          if (localUser) return { displayName: localUser, email: localUser.includes('@') ? localUser : '', mode: 'local' };
+        } catch (_) {}
+        return { displayName: '', email: '', mode: 'guest' };
+      }
+
+      function syncContactLang() {
+        const ar = isAr();
+        const set = (id, txt) => { const n = document.getElementById(id); if (n) n.textContent = txt; };
+        set('contactUsMenuTxt', ar ? 'تواصل معنا' : 'Contact Us');
+        set('contactUsModalTitle', ar ? 'تواصل معنا' : 'Contact Us');
+        set('contactNameLabel', ar ? 'الاسم أو اسم المستخدم' : 'Your Name / Username');
+        set('contactSubjectLabel', ar ? 'الموضوع (اختياري)' : 'Subject (Optional)');
+        set('contactMessageLabel', ar ? 'رسالتك أو اقتراحك' : 'Your Message');
+        set('cancelContactUsBtn', ar ? 'إغلاق' : 'Close');
+        const sendBtn = document.getElementById('sendContactUsBtn');
+        if (sendBtn && !sendBtn.disabled) {
+          sendBtn.textContent = ar ? 'إرسال وحفظ في الأرشيف' : 'Send Feedback';
+        }
+        set('contactArchiveHeading', ar ? 'أرشيف رسائلك' : 'Sent Messages Archive');
+        set('clearContactArchiveBtn', ar ? 'مسح الأرشيف' : 'Clear Archive');
+
+        const nameInput = document.getElementById('contactNameInput');
+        if (nameInput) nameInput.placeholder = ar ? 'اكتب اسمك أو يوزرك...' : 'e.g., Ahmed Gamal';
+        const subjInput = document.getElementById('contactSubjectInput');
+        if (subjInput) subjInput.placeholder = ar ? 'مثال: اقتراح ميزة، مشكلة، ملاحظة...' : 'e.g., Feature suggestion, Bug report, Feedback...';
+        const msgInput = document.getElementById('contactMessageInput');
+        if (msgInput) msgInput.placeholder = ar ? 'اكتب اقتراحك أو رسالتك هنا...' : 'Write your suggestion or message here...';
+
+        const hint = document.getElementById('contactAccountHint');
+        if (hint) {
+          const acct = getActiveAccountIdentity();
+          if (acct.displayName) {
+            hint.textContent = ar
+              ? `سيتم إرسال الفيدباك بحسابك: ${acct.displayName}`
+              : `Feedback will be tagged with your account: ${acct.displayName}`;
+          } else {
+            hint.textContent = ar
+              ? 'أنت تتصفح كزائر — يمكنك كتابة اسمك أو تركه فارغًا.'
+              : 'You are browsing as Guest — enter your name or leave blank.';
+          }
+        }
+      }
+
+      function showContactStatus(text, type) {
+        const box = document.getElementById('contactStatusMsg');
+        if (!box) return;
+        box.style.display = 'block';
+        box.textContent = text;
+        if (type === 'success') {
+          box.style.background = 'var(--success-soft)';
+          box.style.color = 'var(--success)';
+        } else if (type === 'warning') {
+          box.style.background = 'var(--warning-soft)';
+          box.style.color = 'var(--warning)';
+        } else if (type === 'error') {
+          box.style.background = 'var(--danger-soft)';
+          box.style.color = 'var(--danger)';
+        } else {
+          box.style.background = 'var(--info-soft)';
+          box.style.color = 'var(--info)';
+        }
+      }
+
+      function hideContactStatus() {
+        const box = document.getElementById('contactStatusMsg');
+        if (box) box.style.display = 'none';
+      }
+
+      function loadArchive() {
+        try { return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || '[]'); }
+        catch (_) { return []; }
+      }
+      function saveArchive(items) {
+        try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(items)); } catch (_) {}
+      }
+
+      function renderArchive() {
+        const listEl = document.getElementById('contactArchiveList');
+        if (!listEl) return;
+        const ar = isAr();
+        const items = loadArchive();
+        listEl.innerHTML = '';
+        if (!items.length) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:12.5px; color:var(--text-muted); padding:10px 0;';
+          empty.textContent = ar
+            ? 'لم ترسل أي رسائل بعد. أي رسالة تكتبها سيتم حفظها هنا تلقائيًا.'
+            : 'No messages sent yet. Your messages will be saved here automatically.';
+          listEl.appendChild(empty);
+          return;
+        }
+        items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'contact-archive-item';
+
+          const meta = document.createElement('div');
+          meta.className = 'contact-archive-meta';
+          const statusTag = item.delivered === true
+            ? (ar ? '✓ تم الإرسال' : '✓ Sent')
+            : (item.delivered === false ? (ar ? 'محفوظة محليًا' : 'Saved locally') : '');
+          const left = document.createElement('span');
+          left.textContent = `${item.subject || 'Knovia Feedback'} • ${new Date(item.date).toLocaleString()}${statusTag ? ' • ' + statusTag : ''}`;
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger btn-sm';
+          delBtn.style.cssText = 'padding:2px 8px; font-size:11px;';
+          delBtn.textContent = ar ? 'حذف' : 'Delete';
+          delBtn.onclick = () => {
+            const next = loadArchive();
+            next.splice(idx, 1);
+            saveArchive(next);
+            renderArchive();
+          };
+          meta.appendChild(left);
+          meta.appendChild(delBtn);
+
+          const body = document.createElement('div');
+          body.dir = 'auto';
+          body.style.whiteSpace = 'pre-wrap';
+          body.textContent = item.message;
+
+          card.appendChild(meta);
+          card.appendChild(body);
+          listEl.appendChild(card);
+        });
+      }
+
+      function openContactModal() {
+        const dropdown = document.getElementById('topMenuDropdown');
+        if (dropdown) dropdown.classList.remove('open');
+        const menuBtn = document.getElementById('topMenuBtn');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+        hideContactStatus();
+        const acct = getActiveAccountIdentity();
+        const nameInput = document.getElementById('contactNameInput');
+        if (nameInput && acct.displayName) {
+          nameInput.value = acct.displayName;
+        }
+        syncContactLang();
+        renderArchive();
+        document.getElementById('contactUsModal')?.classList.add('open');
+      }
+
+      function closeContactModal() {
+        document.getElementById('contactUsModal')?.classList.remove('open');
+      }
+
+      document.getElementById('contactUsMenuBtn')?.addEventListener('click', openContactModal);
+      document.getElementById('closeContactUsBtn')?.addEventListener('click', closeContactModal);
+      document.getElementById('cancelContactUsBtn')?.addEventListener('click', closeContactModal);
+      document.getElementById('contactUsModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'contactUsModal') closeContactModal();
+      });
+
+      document.getElementById('clearContactArchiveBtn')?.addEventListener('click', () => {
+        if (!loadArchive().length) return;
+        saveArchive([]);
+        renderArchive();
+      });
+
+      document.getElementById('sendContactUsBtn')?.addEventListener('click', async () => {
+        const ar = isAr();
+        const nameInput = document.getElementById('contactNameInput');
+        const subjInput = document.getElementById('contactSubjectInput');
+        const msgInput = document.getElementById('contactMessageInput');
+        const sendBtn = document.getElementById('sendContactUsBtn');
+
+        const acct = getActiveAccountIdentity();
+        const senderName = (nameInput?.value || '').trim() || acct.displayName || 'Guest';
+        const subject = (subjInput?.value || '').trim() || 'Knovia Feedback';
+        const message = (msgInput?.value || '').trim();
+        if (!message) {
+          msgInput?.focus();
+          return;
+        }
+
+        const record = {
+          senderName,
+          subject,
+          message,
+          date: new Date().toISOString(),
+          delivered: false
+        };
+
+        if (sendBtn) {
+          sendBtn.disabled = true;
+          sendBtn.textContent = ar ? 'جاري الإرسال...' : 'Sending...';
+        }
+        showContactStatus(ar ? 'جاري إرسال رسالتك...' : 'Sending your feedback...', 'info');
+
+        try {
+          const formData = new FormData();
+          formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+          formData.append('from_name', `Knovia (${senderName})`);
+          formData.append('subject', `[Knovia Feedback] ${subject} — ${senderName}`);
+          formData.append('User / Account', senderName);
+          formData.append('Account Type', acct.mode === 'cloud' ? 'Cloud Account' : (acct.mode === 'local' ? 'Local Profile' : 'Guest'));
+          if (acct.email) {
+            formData.append('Account Email', acct.email);
+            formData.append('replyto', acct.email);
+          }
+          formData.append('Subject', subject);
+          formData.append('message', message);
+          formData.append('Sent From', window.location.href);
+
+          const res = await fetch(WEB3FORMS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: formData
+          });
+
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok || data.success !== true) {
+            throw new Error(data.message || `HTTP ${res.status}`);
+          }
+
+          record.delivered = true;
+          showContactStatus(
+            ar ? 'تم إرسال رسالتك بنجاح وحفظها في الأرشيف!' : 'Your feedback was sent successfully and saved to your archive!',
+            'success'
+          );
+          if (subjInput) subjInput.value = '';
+          if (msgInput) msgInput.value = '';
+        } catch (err) {
+          record.delivered = false;
+          const detail = err?.message ? ` (${err.message})` : '';
+          showContactStatus(
+            ar
+              ? `تم حفظ رسالتك في الأرشيف، لكن تعذر الإرسال حاليًا${detail}.`
+              : `Saved to your archive, but delivery failed${detail}.`,
+            'error'
+          );
+        } finally {
+          const items = loadArchive();
+          items.unshift(record);
+          saveArchive(items);
+          renderArchive();
+          if (sendBtn) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = ar ? 'إرسال وحفظ في الأرشيف' : 'Send Feedback';
+          }
+        }
+      });
+
+      const langObserver = new MutationObserver(syncContactLang);
+      langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      document.addEventListener('DOMContentLoaded', syncContactLang);
+      syncContactLang();
+    })();
+  </script>
+
 </body>
 </html>
